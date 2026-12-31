@@ -166,7 +166,7 @@ export default function Field({ lang, crop, setCrop, onOpen }: { lang: Lang; cro
                   <div className="small sub">{num(d.date.slice(8), lang)}/{num(d.date.slice(5, 7), lang)}</div>
                   <div className="day__t">{num(Math.round(d.mean), lang)}°</div>
                   <div className="small sub">{num(Math.round(d.humidity), lang)}%</div>
-                  <div className="day__wet" title={`${d.wet_hours} ${t('wetHours')}`}>
+                  <div className="day__wet" title={`${num(d.wet_hours, lang)} ${t('wetHours')}`}>
                     <i style={{ width: `${Math.round((d.wet_hours / 24) * 100)}%` }} />
                   </div>
                 </div>
