@@ -14,12 +14,10 @@ from .guide import CROPS, HEALTHY, UNKNOWN, by_id, ids_for
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
-# The light model read a close-up of rice brown spot as blast at 90% and more,
-# describing grey eye-shaped marks the photo does not have. So the stronger
-# Flash model goes first. Free-tier quota for it is smaller, so if it is busy
-# or refuses, the light one answers rather than nobody.
-MODELS = [m for m in (os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "gemini-3.5-flash-lite") if m]
-MODELS = list(dict.fromkeys(MODELS))
+# gemini-3.6-flash was tried first for a while: on the free tier it timed out
+# or answered 503 on every photo, so each answer waited for the failure and
+# then came from the light model anyway. One model, and a fast answer.
+MODELS = [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")]
 
 
 class Unavailable(Exception):

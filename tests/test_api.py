@@ -261,5 +261,6 @@ def test_a_busy_strong_model_falls_back_to_the_light_one(monkeypatch: pytest.Mon
 
     monkeypatch.setenv("GEMINI_API_KEY", "test")
     monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(gemini, "MODELS", ["gemini-3.6-flash", "gemini-3.5-flash-lite"])
     assert gemini.call([], {}) == {"ok": 1}
     assert "3.6-flash" in tried[0] and "flash-lite" in tried[1]
