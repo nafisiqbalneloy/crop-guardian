@@ -121,6 +121,12 @@ Work in this order:
     seen = tuple(str(s)[:140] for s in (out.get("seen") or [])[:3])
     state = out.get("photo", "ok")
     seen_crop = out.get("crop")
+    # One line per photo, so a run of the same answer can be checked against
+    # what the model was actually shown. Labels only: no photo, no address,
+    # nothing about who sent it.
+    print(json.dumps({"gemini": crop, "said": out.get("condition"), "kept": answer, "sure": score,
+                      "also": list(others), "listed_first": order[0], "photo": state, "saw_crop": seen_crop,
+                      "seen": list(seen)}, ensure_ascii=False), flush=True)
     if state == "ok" and seen_crop in (*CROPS, "other") and seen_crop != crop:
         state = seen_crop
     return state, Opinion("gemini", answer, round(score, 3), others, seen)
