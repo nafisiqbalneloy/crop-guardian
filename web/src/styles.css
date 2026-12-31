@@ -689,7 +689,7 @@ textarea.field {
 
 @media (min-width: 900px) {
   .app {
-    max-width: 1080px;
+    max-width: 1400px;
     display: grid;
     grid-template-columns: 228px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -743,9 +743,18 @@ textarea.field {
     border-inline-start: 2px solid var(--ink);
   }
 
-  /* Nine crops fit on two rows instead of three. */
-  .crops {
-    grid-template-columns: repeat(5, 1fr);
+  /* Pick the crop on the left, take the photo on the right: on a laptop the
+     whole job then fits on one screen with no scrolling, and the nine crops
+     fill three even rows instead of leaving a ragged gap. */
+  .check {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .check__right {
+    border-inline-start: 2px solid var(--ink);
+    min-width: 0;
   }
 
   /* The photo and the verdict belong beside each other, not one under the

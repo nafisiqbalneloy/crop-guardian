@@ -98,6 +98,7 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
         <h1 className="big">{t('tagline')}</h1>
       </div>
 
+      <div className="check">
       <section aria-labelledby="s1">
         <div className="pad" style={{ paddingBottom: 10 }}>
           <div className="step" style={{ borderBottom: 0, padding: 0 }}>
@@ -118,6 +119,7 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
         </div>
       </section>
 
+      <div className="check__right">
       <section aria-labelledby="s2" className="pad stack">
         <div className="step" style={{ borderBottom: 0, padding: 0 }}>
           <span className="step__n">2</span>
@@ -187,6 +189,8 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
         </button>
         {(!crop || !file) && <p className="sub small">{!crop ? t('pickCrop') : t('pickPhoto')}</p>}
       </section>
+      </div>
+      </div>
     </>
   )
 }
