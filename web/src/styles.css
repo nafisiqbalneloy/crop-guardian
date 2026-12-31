@@ -675,26 +675,6 @@ textarea.field {
   }
 }
 
-.foot {
-  border-top: 2px solid var(--ink);
-  color: #4a5547;
-  font-size: 0.93rem;
-  line-height: 1.5;
-}
-
-.foot p + p {
-  margin-top: 9px;
-}
-
-.foot__by {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.foot a {
-  color: var(--field);
-}
-
 .telling {
   border-bottom: var(--line);
   background: var(--paper-2);
@@ -817,8 +797,7 @@ textarea.field {
   /* Text keeps a readable line length even when the column is wide. */
   .prose,
   .band .sub,
-  .note,
-  .foot p {
+  .note {
     max-width: 62ch;
   }
 }
