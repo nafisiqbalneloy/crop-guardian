@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { MARK } from './lib/glyphs'
 import Check from './screens/Check'
 import Result from './screens/Result'
 import { GuideEntry, GuideList } from './screens/Guide'
@@ -126,7 +127,7 @@ export default function App() {
             ← {pick('back', lang)}
           </button>
         ) : null}
-        <span className="bar__name">{pick('app', lang)}</span>
+        <span className="bar__name">{MARK}{pick('app', lang)}</span>
         <button className="bar__lang" onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')} lang={lang === 'bn' ? 'en' : 'bn'}>
           {lang === 'bn' ? 'English' : 'বাংলা'}
         </button>

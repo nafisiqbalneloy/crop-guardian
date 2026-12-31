@@ -109,7 +109,9 @@ img {
   align-items: center;
   gap: 12px;
   min-height: 52px;
-  padding: 0 var(--pad);
+  /* An iPhone's notch and its home bar sit over a page that fills the screen,
+     so the bar at the top and the tabs at the bottom keep clear of both. */
+  padding: env(safe-area-inset-top) var(--pad) 0;
   background: var(--paper);
   border-bottom: 2px solid var(--ink);
 }
@@ -120,6 +122,12 @@ img {
   background: none;
   border: 0;
   font-weight: 600;
+}
+
+.bar__mark {
+  flex: none;
+  margin-inline-end: 7px;
+  vertical-align: -6px;
 }
 
 .bar__name {
@@ -602,6 +610,7 @@ textarea.field {
   border-top: 2px solid var(--ink);
   position: sticky;
   bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
   background: var(--paper);
 }
 

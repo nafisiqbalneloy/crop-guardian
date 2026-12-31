@@ -297,3 +297,15 @@ export function DiseaseArt({ art }: { art: string }) {
     </svg>
   )
 }
+
+/* The mark: a leaf is the shape two circles make where they overlap, which is
+   also what this app is. The app bar uses the version without the circles,
+   because at 26px two hairlines are just noise. */
+export const MARK = (
+  <svg viewBox="0 0 100 100" width="26" height="26" className="bar__mark" aria-hidden="true">
+    <defs><clipPath id="cg-mark"><path d="M 30.67 23.20 A 33.60 33.60 0 0 1 69.33 72.69 A 33.60 33.60 0 0 1 30.67 23.20 Z"/></clipPath></defs>
+    <path d="M 30.67 23.20 A 33.60 33.60 0 0 1 69.33 72.69 A 33.60 33.60 0 0 1 30.67 23.20 Z" fill="#2e5a32"/>
+    <g clip-path="url(#cg-mark)" fill="none" stroke="#f3f2ec" stroke-width="2.3" stroke-linecap="round"><path d="M 33.37 26.66 L 67.40 70.21"/><path d="M 41.49 37.05 Q 36.68 39.02 28.83 40.18"/><path d="M 41.49 37.05 Q 44.56 32.86 47.59 25.52"/><path d="M 50.77 48.93 Q 44.52 52.03 34.66 54.74"/><path d="M 50.77 48.93 Q 55.29 43.61 60.31 34.71"/><path d="M 60.05 60.81 Q 54.80 63.12 46.33 64.76"/><path d="M 60.05 60.81 Q 63.57 56.27 67.20 48.45"/></g>
+    <circle cx="39.31" cy="48.33" r="5.85" fill="#e39b0c"/>
+  </svg>
+)
