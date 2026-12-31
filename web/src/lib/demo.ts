@@ -40,11 +40,15 @@ function verdict(crop: CropId, lang: 'en' | 'bn') {
   const two = PAIRED.includes(crop)
   const say = (k: keyof typeof SEEN) => SEEN[k]![lang]
 
-  // One opinion only, for the six crops the leaf model does not cover.
+  // One opinion only, for the six crops the leaf model does not cover. Walks
+  // through that crop's diseases photo by photo; it always named the first
+  // one before, so every rice leaf in the demo came back as blast.
   if (!two) {
+    const pick = ids[turn++ % ids.length] ?? a
+    const next = ids.find((x) => x !== pick) ?? pick
     return {
-      status: 'one_opinion', answer: a, detail: null, missing: ['model'],
-      opinions: [{ by: 'gemini', answer: a, score: 0.74, others: [b], seen: say('spots') }],
+      status: 'one_opinion', answer: pick, detail: null, missing: ['model'],
+      opinions: [{ by: 'gemini', answer: pick, score: 0.74, others: [next], seen: say('spots') }],
     }
   }
 

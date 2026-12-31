@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import random
 
 import httpx
 
@@ -43,44 +44,71 @@ def call(parts: list[dict], schema: dict, timeout: float = 25) -> dict:
     raise Unavailable("busy")
 
 
-def _describe(crop: str) -> str:
+def _describe(crop: str, order: list[str]) -> str:
     lines = []
-    for i in ids_for(crop):
+    for i in order:
         e = by_id()[i]
         lines.append(f"- {i}: {e['name']['en']}. " + " ".join(x["en"] + "." for x in e["looks"]))
     return "\n".join(lines)
 
 
-def look(jpeg: bytes, crop: str, lang: str = "en") -> tuple[str, Opinion]:
-    """Returns (photo state, opinion). State is ok, not_leaf, dark, blurry, far or another crop's name."""
-    tongue = "Bangla" if lang == "bn" else "simple English"
-    prompt = f"""You are a careful plant pathologist looking at one photo from a farmer in Bangladesh.
-The farmer says the crop is {crop}. Check that yourself.
+# Gemini writes the fields of its answer in this order. Without it, the plain
+# HTTP API writes them alphabetically, which put "condition" first: the model
+# named a disease before it had looked at whether the photo was usable or
+# described a single mark, and then justified the name it had already chosen.
+# So it looks, then describes, then decides.
+ORDER = ["photo", "crop", "seen", "condition", "other_possible", "confidence"]
 
-Conditions you may name for {crop}:
-{_describe(crop)}
-- healthy: the leaf is clearly visible and has no signs of disease
-- unknown: something is wrong but you cannot tell which, or it is not in this list
 
-Rules:
-1. photo is "not_leaf" unless a crop leaf is clearly visible. Use "dark", "blurry" or "far" if you cannot see the marks on the leaf. Otherwise "ok".
-2. crop is what you see, not what the farmer says. Use "other" if it is another plant and "unclear" if you cannot tell.
-3. condition: one id from the list. Prefer "unknown" to a guess. Never answer "healthy" because you are unsure.
-4. other_possible: up to 2 more ids that also fit.
-5. seen: up to 3 short, plain descriptions of marks you can see, written in {tongue}. Do not name treatments."""
-    allowed = [*ids_for(crop), HEALTHY, UNKNOWN]
-    schema = {
+def schema_for(allowed: list[str]) -> dict:
+    return {
         "type": "OBJECT",
         "properties": {
             "photo": {"type": "STRING", "enum": ["ok", "not_leaf", "dark", "blurry", "far"]},
             "crop": {"type": "STRING", "enum": [*CROPS, "other", "unclear"]},
-            "condition": {"type": "STRING", "enum": allowed},
-            "confidence": {"type": "NUMBER"},
-            "other_possible": {"type": "ARRAY", "items": {"type": "STRING", "enum": allowed}},
             "seen": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "condition": {"type": "STRING", "enum": allowed},
+            "other_possible": {"type": "ARRAY", "items": {"type": "STRING", "enum": allowed}},
+            "confidence": {"type": "NUMBER"},
         },
-        "required": ["photo", "crop", "condition", "confidence", "other_possible", "seen"],
+        "required": ORDER,
+        "propertyOrdering": ORDER,
     }
+
+
+def shuffled(crop: str) -> list[str]:
+    """The crop's diseases in a fresh order for each photo.
+
+    A model leans toward whichever option it reads first. With a fixed list
+    that was always rice blast — also the best-known rice disease, so the two
+    pulls added up and nearly every rice leaf came back as blast.
+    """
+    ids = list(ids_for(crop))
+    random.shuffle(ids)
+    return ids
+
+
+def look(jpeg: bytes, crop: str, lang: str = "en") -> tuple[str, Opinion]:
+    """Returns (photo state, opinion). State is ok, not_leaf, dark, blurry, far or another crop's name."""
+    tongue = "Bangla" if lang == "bn" else "simple English"
+    order = shuffled(crop)
+    prompt = f"""You are a careful plant pathologist looking at one photo from a farmer in Bangladesh.
+The farmer says the crop is {crop}. Check that yourself.
+
+Conditions you may name for {crop}, in no particular order:
+{_describe(crop, order)}
+- healthy: the leaf is clearly visible and has no signs of disease
+- unknown: something is wrong but you cannot tell which, or it is not in this list
+
+Work in this order:
+1. photo: "not_leaf" unless a crop leaf is clearly visible. "dark", "blurry" or "far" if you cannot see the marks on it. Otherwise "ok".
+2. crop: what you see, not what the farmer says. "other" for another plant, "unclear" if you cannot tell.
+3. seen: up to 3 short, plain descriptions of the marks you can actually see — their shape, size, colour, edges, and where on the leaf — written in {tongue}. Do not name a disease or a treatment here.
+4. condition: now compare what you described against each condition above, and pick the one id it matches. Prefer "unknown" to a guess. Never answer "healthy" because you are unsure.
+5. other_possible: up to 2 more ids that also fit what you described.
+6. confidence: from 0 to 1, how sure you are of condition."""
+    allowed = [*order, HEALTHY, UNKNOWN]
+    schema = schema_for(allowed)
     out = call([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(jpeg).decode()}}, {"text": prompt}], schema)
     answer = out.get("condition") if out.get("condition") in allowed else UNKNOWN
     try:

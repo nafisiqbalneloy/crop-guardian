@@ -207,3 +207,25 @@ def test_a_made_up_visitor_header_is_not_trusted(client: TestClient) -> None:
                     data={"crop": "potato"}, headers=head)
     assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
                        data={"crop": "potato"}, headers=head).status_code == 429
+
+
+def test_gemini_describes_the_leaf_before_it_names_a_disease() -> None:
+    """Over plain HTTP, Gemini writes fields alphabetically unless told otherwise.
+
+    That put 'condition' first: a disease named before the model had looked
+    at the photo or described one mark. The order is now fixed so it looks,
+    describes, then decides.
+    """
+    order = gemini.schema_for(["rice-blast", "healthy", "unknown"])["propertyOrdering"]
+    assert order.index("photo") < order.index("seen") < order.index("condition")
+    assert order.index("condition") < order.index("confidence")
+
+
+def test_the_disease_list_is_shuffled_for_each_photo() -> None:
+    """A fixed list put rice blast first every time, and the model leaned on it."""
+    from guardian import guide
+
+    firsts = {gemini.shuffled("rice")[0] for _ in range(400)}
+    assert firsts == set(guide.ids_for("rice"))  # every disease gets to come first
+    for _ in range(50):
+        assert sorted(gemini.shuffled("tomato")) == sorted(guide.ids_for("tomato"))
