@@ -28,16 +28,40 @@ app = FastAPI(title="Crop Guardian", version="2.0", docs_url="/api/docs", openap
 _seen: dict[tuple[str, str], list[float]] = defaultdict(list)
 
 
-def limit(request: Request, what: str, most: int, seconds: int = 600) -> None:
-    """A light brake for one server. It protects the free Gemini quota, not secrets."""
-    who = (request.headers.get("x-real-ip") or (request.client.host if request.client else "?"), what)
+def limit(request: Request, what: str, most: int, seconds: int = 600, crowd: int = 0) -> None:
+    """A light brake for one server. It protects the free Gemini quota, not secrets.
+
+    Counting by IP alone does not work for the people this app is for. Mobile
+    operators in Bangladesh put very large numbers of subscribers behind one
+    address, so a per-IP cap of a dozen photos would let a handful of users on
+    one network lock out everyone else on it.
+
+    So the per-person count is keyed on an id the browser keeps for itself,
+    and the IP only carries a much larger ceiling, as a guard against one
+    machine draining the quota. A browser id is trivially reset, which is
+    fine: this is politeness about a shared quota, not a security control, and
+    the IP ceiling is what actually holds.
+    """
     now = time.time()
-    if len(_seen) > 5000:
+    if len(_seen) > 20000:
         _seen.clear()
-    _seen[who] = [t for t in _seen[who] if now - t < seconds]
-    if len(_seen[who]) >= most:
-        raise HTTPException(429, "too_many")
-    _seen[who].append(now)
+
+    who = request.headers.get("x-cg-visitor", "")
+    if not (8 <= len(who) <= 64 and who.isalnum()):
+        who = ""  # missing or malformed: fall back to the address
+    ip = request.headers.get("x-real-ip") or (request.client.host if request.client else "?")
+
+    counts = [(f"v:{who or ip}", most)]
+    if crowd and who:
+        counts.append((f"i:{ip}", crowd))
+
+    for key, cap in counts:
+        at = (key, what)
+        _seen[at] = [t for t in _seen[at] if now - t < seconds]
+        if len(_seen[at]) >= cap:
+            raise HTTPException(429, "too_many")
+    for key, _cap in counts:
+        _seen[(key, what)].append(now)
 
 
 @app.exception_handler(HTTPException)
@@ -88,7 +112,7 @@ def health(deep: bool = False) -> dict:
 # A plain def, so FastAPI runs it in a worker thread and one slow photo does not hold up everyone else.
 @app.post("/api/look")
 def look(request: Request, photo: UploadFile = File(...), crop: Crop = Form(...), lang: Literal["en", "bn"] = Form("en")) -> dict:
-    limit(request, "look", 12)
+    limit(request, "look", 12, crowd=250)
     data = photo.file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise HTTPException(413, "too_big")
@@ -130,5 +154,5 @@ class Question(BaseModel):
 
 @app.post("/api/ask")
 def ask(request: Request, q: Question) -> dict:
-    limit(request, "ask", 20)
+    limit(request, "ask", 20, crowd=400)
     return asking.answer(q.question.strip(), q.lang, q.crop)

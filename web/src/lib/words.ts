@@ -28,6 +28,16 @@ const WORDS = {
   // The question box has no leaf in it, so it does not borrow the line above.
   searching: ['Looking for an answer', 'উত্তর খোঁজা হচ্ছে'],
   tellApart: ['How to tell them apart', 'কোনটা, বুঝবেন যেভাবে'],
+  footWhat: [
+    'Two checks look at your photo on their own. You see what each one said — and when they do not agree, you see that too.',
+    'দুটি পরীক্ষা আলাদাভাবে আপনার ছবিটি দেখে। কে কী বলল, দুটোই আপনি দেখবেন — আর একমত না হলে সেটাও বলা হবে।',
+  ],
+  footNoDose: [
+    'No pesticide or dose is named here. Ask your upazila agriculture officer before spraying anything.',
+    'এখানে কোনো ওষুধ বা মাত্রা বলা হয় না। কিছু স্প্রে করার আগে উপজেলা কৃষি কর্মকর্তার পরামর্শ নিন।',
+  ],
+  footBy: ['Made by Nafis Iqbal Neloy', 'বানিয়েছেন নাফিস ইকবাল নিলয়'],
+  footCode: ['Source code', 'সোর্স কোড'],
   goLook: ['Look at the leaf again for this one sign.', 'এই একটা জিনিস দেখতে আবার পাতাটা দেখুন।'],
   // Nor does the weather page: no leaf there either.
   fetchingWeather: ['Getting the forecast', 'আবহাওয়ার খবর আনা হচ্ছে'],

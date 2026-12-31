@@ -168,3 +168,42 @@ def test_a_broken_model_makes_the_deep_check_report_rather_than_crash(client: Te
     assert body["ok"] is False
     assert body["model_runs"] is False
     assert "onnx file missing" in body["model_error"]
+
+
+def test_one_persons_cap_does_not_catch_the_whole_network(client: TestClient) -> None:
+    """Mobile operators here put very many subscribers behind one address.
+
+    Counting photos by address alone would mean a handful of users on one
+    network lock out everybody else on it, which is most of the people this
+    app is for.
+    """
+    one = {"x-real-ip": "203.0.113.9", "x-cg-visitor": "a" * 32}
+    for _ in range(12):
+        assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                           data={"crop": "potato"}, headers=one).status_code == 200
+    assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                       data={"crop": "potato"}, headers=one).status_code == 429
+
+    # Someone else on that same address is unaffected.
+    other = {"x-real-ip": "203.0.113.9", "x-cg-visitor": "b" * 32}
+    assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                       data={"crop": "potato"}, headers=other).status_code == 200
+
+
+def test_a_browser_with_no_id_is_still_counted(client: TestClient) -> None:
+    """Private mode, or a script: fall back to the address rather than let it through."""
+    head = {"x-real-ip": "198.51.100.4"}
+    for _ in range(12):
+        assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                           data={"crop": "potato"}, headers=head).status_code == 200
+    assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                       data={"crop": "potato"}, headers=head).status_code == 429
+
+
+def test_a_made_up_visitor_header_is_not_trusted(client: TestClient) -> None:
+    head = {"x-real-ip": "198.51.100.7", "x-cg-visitor": "../../etc/passwd"}
+    for _ in range(12):
+        client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                    data={"crop": "potato"}, headers=head)
+    assert client.post("/api/look", files={"photo": ("l.jpg", photo(), "image/jpeg")},
+                       data={"crop": "potato"}, headers=head).status_code == 429

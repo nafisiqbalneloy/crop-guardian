@@ -191,6 +191,20 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
       </section>
       </div>
       </div>
+
+      {/* Not a landing page: the camera stays the first thing on the screen.
+          This sits under it, for the first-time visitor who wants to know what
+          they are looking at. */}
+      <footer className="foot pad">
+        <p>{t('footWhat')}</p>
+        <p>{t('footNoDose')}</p>
+        <p className="foot__by">
+          {t('footBy')} ·{' '}
+          <a href="https://github.com/nafisiqbalneloy/crop-guardian" target="_blank" rel="noreferrer">
+            {t('footCode')}
+          </a>
+        </p>
+      </footer>
     </>
   )
 }
