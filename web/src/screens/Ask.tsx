@@ -60,7 +60,7 @@ export default function Ask({ lang, crop, setCrop, onOpen }: { lang: Lang; crop:
           onChange={(e) => setQuestion(e.target.value)}
         />
         <button className="btn" disabled={question.trim().length < 3 || busy}>
-          {busy ? t('working') : t('askGo')}
+          {busy ? t('searching') : t('askGo')}
         </button>
       </form>
 

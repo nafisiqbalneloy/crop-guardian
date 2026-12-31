@@ -126,7 +126,7 @@ export default function Field({ lang, crop, setCrop, onOpen }: { lang: Lang; cro
         </p>
       )}
 
-      {busy && <p className="pad sub">{t('working')}</p>}
+      {busy && <p className="pad sub">{t('fetchingWeather')}</p>}
 
       {days && crop && (
         <>

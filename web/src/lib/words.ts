@@ -25,6 +25,10 @@ const WORDS = {
   pickCrop: ['Choose the crop first', 'আগে ফসল বাছুন'],
   pickPhoto: ['Add a photo', 'একটি ছবি দিন'],
   working: ['Looking at your leaf', 'আপনার পাতা দেখা হচ্ছে'],
+  // The question box has no leaf in it, so it does not borrow the line above.
+  searching: ['Looking for an answer', 'উত্তর খোঁজা হচ্ছে'],
+  // Nor does the weather page: no leaf there either.
+  fetchingWeather: ['Getting the forecast', 'আবহাওয়ার খবর আনা হচ্ছে'],
   wait: ['This takes a few seconds.', 'কয়েক সেকেন্ড সময় লাগবে।'],
   cancel: ['Cancel', 'বাতিল'],
 
