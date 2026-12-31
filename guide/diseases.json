@@ -1,0 +1,1848 @@
+[
+ {
+  "id": "rice-blast",
+  "crop": "rice",
+  "name": {
+   "en": "Blast",
+   "bn": "ব্লাস্ট"
+  },
+  "cause": {
+   "name": "Pyricularia grisea",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Small eye-shaped spots, grey or white in the middle",
+    "bn": "চোখের মতো ছোট দাগ, মাঝখানটা ছাই বা সাদা"
+   },
+   {
+    "en": "A dark brown edge around each spot",
+    "bn": "প্রতিটি দাগের চারপাশে গাঢ় বাদামি কিনারা"
+   },
+   {
+    "en": "Spots grow and join until the whole leaf dies",
+    "bn": "দাগ বড় হয়ে মিশে যায়, শেষে পুরো পাতা মরে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Stop top-dressing urea as soon as you see it",
+    "bn": "রোগ দেখা দিলেই ইউরিয়া উপরি প্রয়োগ বন্ধ করুন"
+   },
+   {
+    "en": "Keep water standing in the field",
+    "bn": "জমিতে পানি ধরে রাখুন"
+   },
+   {
+    "en": "Give extra potash",
+    "bn": "বাড়তি পটাশ সার দিন"
+   },
+   {
+    "en": "After harvest, burn the infected stubble",
+    "bn": "ধান কাটার পর আক্রান্ত নাড়া পুড়িয়ে ফেলুন"
+   },
+   {
+    "en": "Next season use a resistant variety and healthy seed",
+    "bn": "পরের মৌসুমে রোগ সহনশীল জাত ও সুস্থ বীজ ব্যবহার করুন"
+   }
+  ],
+  "weather": {
+   "en": "Cool nights, hot days and morning dew. Dry or sandy soil and too much urea make it worse.",
+   "bn": "রাতে ঠান্ডা, দিনে গরম আর সকালে শিশির। শুকনো বা বেলে মাটি ও বেশি ইউরিয়া রোগ বাড়ায়।"
+  },
+  "lookalikes": [
+   {
+    "id": "rice-brown-spot",
+    "tell": {
+     "en": "Brown spot marks are round or oval, like sesame seeds. Blast marks have pointed ends, like an eye.",
+     "bn": "বাদামি দাগ রোগের দাগ তিলের মতো গোল বা ডিম্বাকার। ব্লাস্টের দাগের দুই মাথা চোখা, চোখের মতো।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/ধানের-রোগ-ও-প্রতিকার-da0253-6922d93fdbfbab28ce04a2ef",
+   "checked": "2026-12-31"
+  },
+  "art": "blast"
+ },
+ {
+  "id": "rice-brown-spot",
+  "crop": "rice",
+  "name": {
+   "en": "Brown spot",
+   "bn": "বাদামি দাগ রোগ"
+  },
+  "cause": {
+   "name": "Bipolaris oryzae",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Tiny spots like sesame seeds",
+    "bn": "তিলের দানার মতো ছোট ছোট দাগ"
+   },
+   {
+    "en": "Older spots turn pale in the middle with a brown edge",
+    "bn": "পুরোনো দাগের মাঝখান ফ্যাকাশে, কিনারা বাদামি"
+   },
+   {
+    "en": "Spots can also show on the grain",
+    "bn": "ধানের গায়েও দাগ হতে পারে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Give nitrogen and potash in the right amount",
+    "bn": "নাইট্রোজেন ও পটাশ সার সঠিক মাত্রায় দিন"
+   },
+   {
+    "en": "Add organic manure",
+    "bn": "জৈব সার দিন"
+   },
+   {
+    "en": "Do not let the field run short of water",
+    "bn": "জমিতে পানির অভাব হতে দেবেন না"
+   },
+   {
+    "en": "Sow healthy seed. Soaking seed in 50°C water for 30 minutes helps.",
+    "bn": "সুস্থ বীজ বুনুন। ৫০° সে. গরম পানিতে ৩০ মিনিট ভিজিয়ে বীজ শোধন করা যায়।"
+   }
+  ],
+  "weather": {
+   "en": "Fields short of water or nutrients. Older plants catch it more.",
+   "bn": "পানি বা সারের অভাব আছে এমন জমি। বয়স্ক গাছে বেশি হয়।"
+  },
+  "lookalikes": [
+   {
+    "id": "rice-blast",
+    "tell": {
+     "en": "Blast marks have pointed ends and a grey middle.",
+     "bn": "ব্লাস্টের দাগের দুই মাথা চোখা, মাঝখান ছাই রঙের।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/ধানের-রোগ-ও-প্রতিকার-da0253-6922d93fdbfbab28ce04a2ef",
+   "checked": "2026-12-31"
+  },
+  "art": "sesame"
+ },
+ {
+  "id": "rice-bacterial-blight",
+  "crop": "rice",
+  "name": {
+   "en": "Bacterial leaf blight",
+   "bn": "পাতা পোড়া রোগ"
+  },
+  "cause": {
+   "name": "Xanthomonas oryzae pv. oryzae",
+   "kind": "bacteria"
+  },
+  "looks": [
+   {
+    "en": "Bluish, wet-looking streaks that start at the leaf tip or edge",
+    "bn": "পাতার আগা বা কিনারা থেকে নীলচে, ভেজা ভেজা দাগ শুরু হয়"
+   },
+   {
+    "en": "Streaks turn yellow, then straw-coloured",
+    "bn": "দাগ হলুদ হয়ে পরে খড়ের রং ধরে"
+   },
+   {
+    "en": "Small yellow beads can form on the leaf",
+    "bn": "পাতায় ছোট হলুদ পুঁতির মতো দানা জমতে পারে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Stop top-dressing urea",
+    "bn": "ইউরিয়া উপরি প্রয়োগ বন্ধ করুন"
+   },
+   {
+    "en": "Drain the field, then water again after 5 to 10 days",
+    "bn": "জমির পানি বের করে দিন, ৫ থেকে ১০ দিন পর আবার সেচ দিন"
+   },
+   {
+    "en": "Give extra potash",
+    "bn": "বাড়তি পটাশ সার দিন"
+   },
+   {
+    "en": "After harvest, burn the straw and stubble",
+    "bn": "ধান কাটার পর খড় ও নাড়া পুড়িয়ে ফেলুন"
+   },
+   {
+    "en": "Lift seedlings gently next time so roots are not torn",
+    "bn": "পরের বার চারা সাবধানে তুলুন, যেন শিকড় না ছেঁড়ে"
+   }
+  ],
+  "weather": {
+   "en": "26 to 30°C, humidity above 70% and stormy rain.",
+   "bn": "২৬ থেকে ৩০° সে. তাপমাত্রা, ৭০% এর বেশি আর্দ্রতা আর ঝোড়ো বৃষ্টি।"
+  },
+  "lookalikes": [
+   {
+    "id": "rice-tungro",
+    "tell": {
+     "en": "Tungro turns the whole leaf orange-yellow and the plant stays short. Blight starts at the tip or edge.",
+     "bn": "টুংরোতে পুরো পাতা কমলা-হলুদ হয়, গাছ খাটো থাকে। পাতা পোড়া শুরু হয় আগা বা কিনারা থেকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/ধানের-রোগ-ও-প্রতিকার-da0253-6922d93fdbfbab28ce04a2ef",
+   "checked": "2026-12-31"
+  },
+  "art": "edge"
+ },
+ {
+  "id": "rice-sheath-blight",
+  "crop": "rice",
+  "name": {
+   "en": "Sheath blight",
+   "bn": "খোলপোড়া রোগ"
+  },
+  "cause": {
+   "name": "Rhizoctonia solani",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Greenish wet patches on the sheath near the water line",
+    "bn": "পানির কাছাকাছি খোলে সবজে ভেজা দাগ"
+   },
+   {
+    "en": "Patches turn grey in the middle with a brown edge",
+    "bn": "দাগের মাঝখান ছাই, কিনারা বাদামি হয়"
+   },
+   {
+    "en": "Bad cases look like burnt patches in the field",
+    "bn": "বেশি হলে জমি জায়গায় জায়গায় পোড়া দেখায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Do not add more urea",
+    "bn": "আর ইউরিয়া দেবেন না"
+   },
+   {
+    "en": "Top-dress potash",
+    "bn": "পটাশ উপরি প্রয়োগ করুন"
+   },
+   {
+    "en": "Plant 20 to 25 cm apart next time",
+    "bn": "পরের বার ২০ থেকে ২৫ সেমি দূরে দূরে চারা লাগান"
+   },
+   {
+    "en": "Burn infected stubble after harvest",
+    "bn": "ধান কাটার পর আক্রান্ত নাড়া পুড়িয়ে ফেলুন"
+   }
+  ],
+  "weather": {
+   "en": "Hot, humid weather with frequent rain and standing water.",
+   "bn": "গরম, স্যাঁতসেঁতে আবহাওয়া, ঘন ঘন বৃষ্টি আর জমে থাকা পানি।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/ধানের-রোগ-ও-প্রতিকার-da0253-6922d93fdbfbab28ce04a2ef",
+   "checked": "2026-12-31"
+  },
+  "art": "bands"
+ },
+ {
+  "id": "rice-tungro",
+  "crop": "rice",
+  "name": {
+   "en": "Tungro",
+   "bn": "টুংরো রোগ"
+  },
+  "cause": {
+   "name": "Rice tungro virus, carried by the green leafhopper",
+   "kind": "virus"
+  },
+  "looks": [
+   {
+    "en": "Pale green to yellow streaks along the veins",
+    "bn": "শিরা বরাবর হালকা সবুজ থেকে হলুদ রেখা"
+   },
+   {
+    "en": "Later the whole leaf turns yellow or orange-yellow",
+    "bn": "পরে পুরো পাতা হলুদ বা কমলা-হলুদ হয়"
+   },
+   {
+    "en": "Plants stay short with few tillers",
+    "bn": "গাছ খাটো থাকে, কুশি কম হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out infected plants and grassy weeds",
+    "bn": "আক্রান্ত গাছ ও ঘাসজাতীয় আগাছা তুলে ফেলুন"
+   },
+   {
+    "en": "Catch leafhoppers with a hand net or light trap",
+    "bn": "হাতজাল বা আলোর ফাঁদ দিয়ে সবুজ পাতাফড়িং ধরুন"
+   },
+   {
+    "en": "Put bamboo perches in the field for birds",
+    "bn": "পাখি বসার জন্য জমিতে বাঁশের কঞ্চি পুঁতুন"
+   },
+   {
+    "en": "Keep seedbeds away from infected fields",
+    "bn": "আক্রান্ত জমির কাছে বীজতলা করবেন না"
+   }
+  ],
+  "weather": {
+   "en": "Aus and Aman seasons, when green leafhoppers are many.",
+   "bn": "আউশ ও আমন মৌসুমে, যখন সবুজ পাতাফড়িং বেশি থাকে।"
+  },
+  "lookalikes": [
+   {
+    "id": "rice-bacterial-blight",
+    "tell": {
+     "en": "Leaf blight starts at the tip or edge of the leaf.",
+     "bn": "পাতা পোড়া রোগ পাতার আগা বা কিনারা থেকে শুরু হয়।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/ধানের-রোগ-ও-প্রতিকার-da0253-6922d93fdbfbab28ce04a2ef",
+   "checked": "2026-12-31"
+  },
+  "art": "orange"
+ },
+ {
+  "id": "potato-late-blight",
+  "crop": "potato",
+  "name": {
+   "en": "Late blight",
+   "bn": "আলুর নাবি ধসা"
+  },
+  "cause": {
+   "name": "Phytophthora infestans",
+   "kind": "water mould"
+  },
+  "looks": [
+   {
+    "en": "Pale green or yellow patches that turn brown-black and look wet",
+    "bn": "হালকা সবুজ বা হলুদ দাগ, পরে বাদামি-কালো ও ভেজা ভেজা"
+   },
+   {
+    "en": "White fuzz under the leaf in damp weather",
+    "bn": "স্যাঁতসেঁতে আবহাওয়ায় পাতার নিচে সাদা তুলার মতো ছত্রাক"
+   },
+   {
+    "en": "Spreads through a field within days",
+    "bn": "কয়েক দিনেই পুরো জমিতে ছড়ায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Stop irrigation and fertiliser while it is spreading",
+    "bn": "রোগ ছড়ানোর সময় সেচ ও সার দেওয়া বন্ধ রাখুন"
+   },
+   {
+    "en": "Earth up the rows so tubers stay covered",
+    "bn": "গোড়ায় মাটি তুলে দিন, যেন আলু ঢাকা থাকে"
+   },
+   {
+    "en": "Dig in dry soil, never just after rain",
+    "bn": "শুকনো মাটিতে আলু তুলুন, বৃষ্টির পরপর নয়"
+   },
+   {
+    "en": "Do not cover harvested potatoes with infected leaves",
+    "bn": "তোলা আলু আক্রান্ত গাছ দিয়ে ঢাকবেন না"
+   },
+   {
+    "en": "Do not keep seed from this field",
+    "bn": "এই জমির আলু বীজ হিসেবে রাখবেন না"
+   }
+  ],
+  "weather": {
+   "en": "10 to 25°C with fog, cloud or drizzle. It spreads fastest while leaves stay wet.",
+   "bn": "১০ থেকে ২৫° সে. তাপমাত্রা, সঙ্গে কুয়াশা, মেঘ বা গুঁড়ি গুঁড়ি বৃষ্টি। পাতা ভেজা থাকলে সবচেয়ে দ্রুত ছড়ায়।"
+  },
+  "lookalikes": [
+   {
+    "id": "potato-early-blight",
+    "tell": {
+     "en": "Early blight spots are dry and have rings like a target.",
+     "bn": "আগাম ধসার দাগ শুকনো, ভেতরে চাকার মতো গোল গোল রেখা থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/শীতকালীন-সবজির-রোগ-ও-প্রতিকার-015e83-6922d959dbfbab28ce04b9a9",
+   "checked": "2026-12-31"
+  },
+  "art": "wet"
+ },
+ {
+  "id": "potato-early-blight",
+  "crop": "potato",
+  "name": {
+   "en": "Early blight",
+   "bn": "আলুর আগাম ধসা"
+  },
+  "cause": {
+   "name": "Alternaria solani",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Brown spots with rings inside, like a target",
+    "bn": "বাদামি দাগ, ভেতরে চাকার মতো গোল গোল রেখা"
+   },
+   {
+    "en": "Older leaves are hit first",
+    "bn": "বয়স্ক পাতায় আগে হয়"
+   },
+   {
+    "en": "Spots join, then the leaf dries and curls",
+    "bn": "দাগ মিশে গিয়ে পাতা শুকিয়ে কুঁকড়ে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Give balanced fertiliser",
+    "bn": "সুষম সার দিন"
+   },
+   {
+    "en": "Irrigate on time",
+    "bn": "সময়মতো সেচ দিন"
+   },
+   {
+    "en": "Use healthy seed potatoes next season",
+    "bn": "পরের মৌসুমে সুস্থ বীজ আলু ব্যবহার করুন"
+   }
+  ],
+  "weather": {
+   "en": "For the same fungus on tomato, AIS gives 24 to 28°C and humidity above 80%.",
+   "bn": "একই ছত্রাকের জন্য টমেটোতে এআইএস বলছে ২৪ থেকে ২৮° সে. ও ৮০% এর বেশি আর্দ্রতা।"
+  },
+  "lookalikes": [
+   {
+    "id": "potato-late-blight",
+    "tell": {
+     "en": "Late blight patches look wet, have no rings and can have white fuzz underneath.",
+     "bn": "নাবি ধসার দাগ ভেজা ভেজা, চাকা নেই, নিচে সাদা ছত্রাক থাকতে পারে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/শীতকালীন-সবজির-রোগ-ও-প্রতিকার-015e83-6922d959dbfbab28ce04b9a9",
+   "checked": "2026-12-31"
+  },
+  "art": "target"
+ },
+ {
+  "id": "potato-bacterial-wilt",
+  "crop": "potato",
+  "name": {
+   "en": "Bacterial wilt",
+   "bn": "আলুর ঢলে পড়া রোগ"
+  },
+  "cause": {
+   "name": "Ralstonia solanacearum",
+   "kind": "bacteria"
+  },
+  "looks": [
+   {
+    "en": "One leaf or branch droops first, then the whole plant",
+    "bn": "প্রথমে একটি পাতা বা ডাল ঢলে পড়ে, পরে পুরো গাছ"
+   },
+   {
+    "en": "A cut stem placed in clear water lets out a milky thread",
+    "bn": "কাটা ডাঁটা পরিষ্কার পানিতে ধরলে দুধের মতো সাদা আঠা বের হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Stop irrigation as soon as you see it",
+    "bn": "দেখামাত্র সেচ বন্ধ করুন"
+   },
+   {
+    "en": "Pull out infected plants at once",
+    "bn": "আক্রান্ত গাছ সঙ্গে সঙ্গে তুলে ফেলুন"
+   },
+   {
+    "en": "Grow other crops on this land for at least 4 years",
+    "bn": "এই জমিতে অন্তত ৪ বছর অন্য ফসল করুন"
+   }
+  ],
+  "weather": {
+   "en": "30 to 35°C makes plants wilt faster.",
+   "bn": "৩০ থেকে ৩৫° সে. তাপমাত্রায় গাছ দ্রুত ঢলে পড়ে।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/শীতকালীন-সবজির-রোগ-ও-প্রতিকার-015e83-6922d959dbfbab28ce04b9a9",
+   "checked": "2026-12-31"
+  },
+  "art": "wilt"
+ },
+ {
+  "id": "tomato-early-blight",
+  "crop": "tomato",
+  "name": {
+   "en": "Early blight",
+   "bn": "টমেটোর আগাম ধসা"
+  },
+  "cause": {
+   "name": "Alternaria solani",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Round brown spots with rings inside, like a target",
+    "bn": "গোল বাদামি দাগ, ভেতরে চাকার মতো রেখা"
+   },
+   {
+    "en": "Starts on old lower leaves and climbs up",
+    "bn": "নিচের বয়স্ক পাতা থেকে শুরু হয়ে ওপরে ওঠে"
+   },
+   {
+    "en": "Spots join, leaves turn yellow and drop",
+    "bn": "দাগ মিশে পাতা হলুদ হয়ে ঝরে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Collect and destroy fallen leaves and weeds",
+    "bn": "ঝরা পাতা ও আগাছা তুলে নষ্ট করুন"
+   },
+   {
+    "en": "Give balanced fertiliser and water on time",
+    "bn": "সুষম সার ও সময়মতো সেচ দিন"
+   },
+   {
+    "en": "Keep tomato away from potato and chilli",
+    "bn": "আলু ও মরিচ থেকে টমেটো দূরে লাগান"
+   },
+   {
+    "en": "Use disease-free seed",
+    "bn": "রোগমুক্ত বীজ ব্যবহার করুন"
+   }
+  ],
+  "weather": {
+   "en": "24 to 28°C, humidity above 80%, splashing rain and wind.",
+   "bn": "২৪ থেকে ২৮° সে. তাপমাত্রা, ৮০% এর বেশি আর্দ্রতা, বৃষ্টির ছিটা ও বাতাস।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-late-blight",
+    "tell": {
+     "en": "Late blight patches look wet and have no rings.",
+     "bn": "নাবি ধসার দাগ ভেজা ভেজা, ভেতরে গোল চাকা থাকে না।"
+    }
+   },
+   {
+    "id": "tomato-target-spot",
+    "tell": {
+     "en": "Target spot starts as pinpoints and is easy to mistake for early blight. A lab may be needed.",
+     "bn": "টার্গেট স্পট সুচের মাথার মতো ছোট দাগে শুরু হয়, আগাম ধসার সঙ্গে সহজে গুলিয়ে যায়। ল্যাব পরীক্ষা লাগতে পারে।"
+    }
+   },
+   {
+    "id": "tomato-septoria",
+    "tell": {
+     "en": "Septoria spots are much smaller, with grey middles.",
+     "bn": "সেপ্টোরিয়ার দাগ অনেক ছোট, মাঝখান ছাই রঙের।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/টমেটোর-রোগ-ও-প্রতিকার-b5100d-6922d94ddbfbab28ce04b0c0",
+   "checked": "2026-12-31"
+  },
+  "art": "target"
+ },
+ {
+  "id": "tomato-late-blight",
+  "crop": "tomato",
+  "name": {
+   "en": "Late blight",
+   "bn": "টমেটোর নাবি ধসা"
+  },
+  "cause": {
+   "name": "Phytophthora infestans",
+   "kind": "water mould"
+  },
+  "looks": [
+   {
+    "en": "Greenish-black, wet-looking patches with no clear shape",
+    "bn": "সবজে-কালো, ভেজা ভেজা, এলোমেলো আকারের দাগ"
+   },
+   {
+    "en": "White fuzz can show under the leaf",
+    "bn": "পাতার নিচে সাদা ছত্রাক দেখা যেতে পারে"
+   },
+   {
+    "en": "Fruit gets grey-green wet patches that turn brown",
+    "bn": "ফলে ছাই-সবুজ ভেজা দাগ হয়, পরে বাদামি হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Burn infected plants after harvest",
+    "bn": "ফসল তোলার পর আক্রান্ত গাছ পুড়িয়ে ফেলুন"
+   },
+   {
+    "en": "Do not plant tomato beside potato",
+    "bn": "আলুর পাশে টমেটো লাগাবেন না"
+   },
+   {
+    "en": "Next season grow something other than tomato or potato here",
+    "bn": "পরের মৌসুমে এখানে টমেটো বা আলু ছাড়া অন্য ফসল করুন"
+   },
+   {
+    "en": "Choose a resistant variety",
+    "bn": "রোগ সহনশীল জাত বেছে নিন"
+   }
+  ],
+  "weather": {
+   "en": "12 to 15°C, humidity above 96%, cloud and drizzle. Wind and irrigation carry it.",
+   "bn": "১২ থেকে ১৫° সে. তাপমাত্রা, ৯৬% এর বেশি আর্দ্রতা, মেঘ ও গুঁড়ি গুঁড়ি বৃষ্টি। বাতাস ও সেচের পানিতে ছড়ায়।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-early-blight",
+    "tell": {
+     "en": "Early blight spots are dry and round, with rings.",
+     "bn": "আগাম ধসার দাগ শুকনো ও গোল, ভেতরে চাকা থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/টমেটোর-রোগ-ও-প্রতিকার-b5100d-6922d94ddbfbab28ce04b0c0",
+   "checked": "2026-12-31"
+  },
+  "art": "wet"
+ },
+ {
+  "id": "tomato-bacterial-spot",
+  "crop": "tomato",
+  "name": {
+   "en": "Bacterial spot",
+   "bn": "টমেটোর ব্যাকটেরিয়াজনিত দাগ"
+  },
+  "cause": {
+   "name": "Xanthomonas",
+   "kind": "bacteria"
+  },
+  "looks": [
+   {
+    "en": "Small, round, wet-looking brown spots",
+    "bn": "ছোট, গোল, ভেজা ভেজা বাদামি দাগ"
+   },
+   {
+    "en": "Spots can have a yellow halo",
+    "bn": "দাগের চারপাশে হলুদ আভা থাকতে পারে"
+   },
+   {
+    "en": "Green fruit gets rough, slightly sunken spots",
+    "bn": "কাঁচা ফলে খসখসে, একটু বসে যাওয়া দাগ হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Do not work among wet plants",
+    "bn": "ভেজা গাছের মধ্যে কাজ করবেন না"
+   },
+   {
+    "en": "Remove infected leaves and crop leftovers",
+    "bn": "আক্রান্ত পাতা ও ফসলের অবশিষ্ট সরিয়ে ফেলুন"
+   },
+   {
+    "en": "Use disease-free seed",
+    "bn": "রোগমুক্ত বীজ ব্যবহার করুন"
+   }
+  ],
+  "weather": {
+   "en": "Wet leaves and splashing rain.",
+   "bn": "ভেজা পাতা ও বৃষ্টির ছিটা।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-septoria",
+    "tell": {
+     "en": "Septoria spots have a pale grey middle with tiny black dots.",
+     "bn": "সেপ্টোরিয়ার দাগের মাঝখান ফ্যাকাশে ছাই, তাতে খুব ছোট কালো ফোঁটা থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Biology of Tomato, Bangladesh Biosafety Portal",
+   "url": "https://bangladeshbiosafety.org/wp-content/uploads/2017/06/Biology_of_Solanum_lycoperscicum_Tomato_In.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "halo"
+ },
+ {
+  "id": "tomato-septoria",
+  "crop": "tomato",
+  "name": {
+   "en": "Septoria leaf spot",
+   "bn": "টমেটোর সেপ্টোরিয়া দাগ"
+  },
+  "cause": {
+   "name": "Septoria lycopersici",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Many small round spots, about 2 to 3 mm wide",
+    "bn": "অনেকগুলো ছোট গোল দাগ, ২ থেকে ৩ মিমি চওড়া"
+   },
+   {
+    "en": "Grey or tan middle, dark edge",
+    "bn": "মাঝখান ছাই বা হালকা বাদামি, কিনারা গাঢ়"
+   },
+   {
+    "en": "Tiny black dots inside the spots",
+    "bn": "দাগের ভেতরে খুব ছোট কালো ফোঁটা"
+   },
+   {
+    "en": "Lower leaves go first",
+    "bn": "নিচের পাতায় আগে হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Water at the base, keep leaves dry",
+    "bn": "গোড়ায় পানি দিন, পাতা শুকনো রাখুন"
+   },
+   {
+    "en": "Remove infected leaves",
+    "bn": "আক্রান্ত পাতা তুলে ফেলুন"
+   },
+   {
+    "en": "Cut the lowest 3 or 4 leaf branches once plants are strong",
+    "bn": "গাছ শক্ত হলে নিচের ৩-৪টি পাতার ডাল কেটে দিন"
+   },
+   {
+    "en": "Clear all infected plants at the end of the season",
+    "bn": "মৌসুম শেষে সব আক্রান্ত গাছ সরিয়ে ফেলুন"
+   }
+  ],
+  "weather": {
+   "en": "Wet weather.",
+   "bn": "ভেজা আবহাওয়া।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-early-blight",
+    "tell": {
+     "en": "Early blight spots are bigger and have rings.",
+     "bn": "আগাম ধসার দাগ বড়, ভেতরে চাকা থাকে।"
+    }
+   },
+   {
+    "id": "tomato-bacterial-spot",
+    "tell": {
+     "en": "Bacterial spots are dark all through, often with a yellow halo.",
+     "bn": "ব্যাকটেরিয়ার দাগ পুরোটাই গাঢ়, প্রায়ই হলুদ আভা থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "University of Maryland Extension",
+   "url": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+   "checked": "2026-12-31"
+  },
+  "art": "tiny"
+ },
+ {
+  "id": "tomato-leaf-mold",
+  "crop": "tomato",
+  "name": {
+   "en": "Leaf mold",
+   "bn": "টমেটোর পাতার ছাতা রোগ"
+  },
+  "cause": {
+   "name": "Passalora fulva",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Pale yellow patches on top of the leaf",
+    "bn": "পাতার ওপরে ফ্যাকাশে হলুদ ছোপ"
+   },
+   {
+    "en": "Olive-brown velvet underneath, in the same place",
+    "bn": "ঠিক তার নিচে জলপাই-বাদামি মখমলের মতো ছাতা"
+   },
+   {
+    "en": "Leaves yellow and dry, but hang on the plant",
+    "bn": "পাতা হলুদ হয়ে শুকায়, কিন্তু গাছেই ঝুলে থাকে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Turn the leaf over and look for the velvet",
+    "bn": "পাতা উল্টে মখমলের মতো ছাতা আছে কি না দেখুন"
+   },
+   {
+    "en": "Space plants so air can move",
+    "bn": "বাতাস চলার মতো দূরত্বে গাছ লাগান"
+   },
+   {
+    "en": "Remove badly infected lower leaves",
+    "bn": "নিচের বেশি আক্রান্ত পাতা তুলে ফেলুন"
+   },
+   {
+    "en": "Keep leaves dry",
+    "bn": "পাতা শুকনো রাখুন"
+   }
+  ],
+  "weather": {
+   "en": "Humidity above 85% and long-wet leaves.",
+   "bn": "৮৫% এর বেশি আর্দ্রতা ও অনেকক্ষণ ভেজা পাতা।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "University of Minnesota Extension",
+   "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+   "checked": "2026-12-31"
+  },
+  "art": "patch"
+ },
+ {
+  "id": "tomato-leaf-curl",
+  "crop": "tomato",
+  "name": {
+   "en": "Yellow leaf curl virus",
+   "bn": "টমেটোর পাতা কোঁকড়ানো রোগ"
+  },
+  "cause": {
+   "name": "A virus carried by whiteflies",
+   "kind": "virus"
+  },
+  "looks": [
+   {
+    "en": "Leaves curl hard and fold in waves",
+    "bn": "পাতা খুব কুঁকড়ে যায়, ঢেউয়ের মতো ভাঁজ পড়ে"
+   },
+   {
+    "en": "Leaves get thick and break easily",
+    "bn": "পাতা মোটা হয়, সহজে ভেঙে যায়"
+   },
+   {
+    "en": "The plant stays short and stops flowering",
+    "bn": "গাছ খাটো থাকে, ফুল ধরা বন্ধ হয়ে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out and destroy infected plants",
+    "bn": "আক্রান্ত গাছ তুলে নষ্ট করুন"
+   },
+   {
+    "en": "Never transplant a curled seedling",
+    "bn": "কোঁকড়ানো চারা কখনো লাগাবেন না"
+   },
+   {
+    "en": "Save seed only from healthy plants",
+    "bn": "শুধু সুস্থ গাছ থেকে বীজ রাখুন"
+   },
+   {
+    "en": "Look under leaves for whiteflies",
+    "bn": "পাতার নিচে সাদা মাছি আছে কি না দেখুন"
+   }
+  ],
+  "weather": {
+   "en": "Follows whiteflies, not one kind of weather.",
+   "bn": "আবহাওয়ার চেয়ে সাদা মাছির ওপর বেশি নির্ভর করে।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-mosaic",
+    "tell": {
+     "en": "Mosaic leaves are patchy light and dark green, and curl less.",
+     "bn": "মোজাইকে পাতায় হালকা ও গাঢ় সবুজ ছোপ থাকে, কোঁকড়ানো কম।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/টমেটোর-রোগ-ও-প্রতিকার-b5100d-6922d94ddbfbab28ce04b0c0",
+   "checked": "2026-12-31"
+  },
+  "art": "curl"
+ },
+ {
+  "id": "tomato-mosaic",
+  "crop": "tomato",
+  "name": {
+   "en": "Mosaic virus",
+   "bn": "টমেটোর মোজাইক রোগ"
+  },
+  "cause": {
+   "name": "Tomato or tobacco mosaic virus",
+   "kind": "virus"
+  },
+  "looks": [
+   {
+    "en": "Light and dark green patches on the leaf",
+    "bn": "পাতায় হালকা ও গাঢ় সবুজ ছোপ"
+   },
+   {
+    "en": "On a sunny day the young leaves droop",
+    "bn": "রোদের দিনে কচি পাতা নেতিয়ে পড়ে"
+   },
+   {
+    "en": "Leaflets are small, puckered or thin like a fern",
+    "bn": "ছোট পাতা কুঁচকানো বা ফার্নের মতো সরু"
+   },
+   {
+    "en": "The plant is short and pale",
+    "bn": "গাছ খাটো ও ফ্যাকাশে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out infected plants quickly",
+    "bn": "আক্রান্ত গাছ দ্রুত তুলে ফেলুন"
+   },
+   {
+    "en": "Wash hands and tools before touching healthy plants",
+    "bn": "সুস্থ গাছ ধরার আগে হাত ও যন্ত্রপাতি ধুয়ে নিন"
+   },
+   {
+    "en": "Do not smoke or use tobacco in the field",
+    "bn": "জমিতে কাজের সময় বিড়ি, সিগারেট বা তামাক খাবেন না"
+   },
+   {
+    "en": "Use seed and seedlings from healthy plants",
+    "bn": "সুস্থ গাছের বীজ ও চারা ব্যবহার করুন"
+   }
+  ],
+  "weather": {
+   "en": "Spreads by touch: hands, clothes and tools.",
+   "bn": "ছোঁয়ায় ছড়ায়: হাত, কাপড় ও যন্ত্রপাতি থেকে।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-leaf-curl",
+    "tell": {
+     "en": "Curl virus folds the leaves hard and makes them thick.",
+     "bn": "পাতা কোঁকড়ানো রোগে পাতা খুব ভাঁজ হয়, মোটা হয়ে যায়।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Biology of Tomato, Bangladesh Biosafety Portal",
+   "url": "https://bangladeshbiosafety.org/wp-content/uploads/2017/06/Biology_of_Solanum_lycoperscicum_Tomato_In.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "mosaic"
+ },
+ {
+  "id": "tomato-target-spot",
+  "crop": "tomato",
+  "name": {
+   "en": "Target spot",
+   "bn": "টমেটোর টার্গেট স্পট"
+  },
+  "cause": {
+   "name": "Corynespora cassiicola",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Dark brown pinpoints that grow into larger spots",
+    "bn": "সুচের মাথার মতো গাঢ় বাদামি ফোঁটা, পরে বড় দাগ হয়"
+   },
+   {
+    "en": "Starts inside the thick part of the plant",
+    "bn": "গাছের ঘন ভেতরের অংশে শুরু হয়"
+   },
+   {
+    "en": "Fruit gets pits",
+    "bn": "ফলে গর্তের মতো দাগ হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Open up thick plants so leaves dry faster",
+    "bn": "ঘন গাছ পাতলা করুন, যেন পাতা তাড়াতাড়ি শুকায়"
+   },
+   {
+    "en": "Ask for a lab check. It looks almost the same as early blight.",
+    "bn": "ল্যাব পরীক্ষা করান। এটি দেখতে প্রায় আগাম ধসার মতো।"
+   }
+  ],
+  "weather": {
+   "en": "About 21 to 27°C, when a thick crop stays damp for long.",
+   "bn": "প্রায় ২১ থেকে ২৭° সে., যখন ঘন গাছ অনেকক্ষণ ভেজা থাকে।"
+  },
+  "lookalikes": [
+   {
+    "id": "tomato-early-blight",
+    "tell": {
+     "en": "Early blight starts on the oldest lower leaves and shows clear rings.",
+     "bn": "আগাম ধসা নিচের সবচেয়ে বয়স্ক পাতায় শুরু হয়, চাকা স্পষ্ট থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "University of Florida IFAS Extension",
+   "url": "https://ask.ifas.ufl.edu/publication/pp351",
+   "checked": "2026-12-31"
+  },
+  "art": "target"
+ },
+ {
+  "id": "tomato-spider-mites",
+  "crop": "tomato",
+  "name": {
+   "en": "Spider mites",
+   "bn": "টমেটোর মাকড়"
+  },
+  "cause": {
+   "name": "Tetranychus urticae",
+   "kind": "mite"
+  },
+  "looks": [
+   {
+    "en": "Many tiny yellow or white dots on the leaf",
+    "bn": "পাতায় অসংখ্য ছোট হলুদ বা সাদা ফোঁটা"
+   },
+   {
+    "en": "Fine web under the leaf when there are many",
+    "bn": "বেশি হলে পাতার নিচে সূক্ষ্ম জাল"
+   },
+   {
+    "en": "Tiny dots that move when you shake a leaf over white paper",
+    "bn": "সাদা কাগজের ওপর পাতা ঝাঁকালে ছোট ফোঁটা নড়াচড়া করে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Wash mites off with a strong stream of water",
+    "bn": "জোরে পানি ছিটিয়ে মাকড় ধুয়ে ফেলুন"
+   },
+   {
+    "en": "Do not let plants dry out",
+    "bn": "গাছ শুকিয়ে যেতে দেবেন না"
+   },
+   {
+    "en": "Avoid too much nitrogen",
+    "bn": "বেশি নাইট্রোজেন সার দেবেন না"
+   }
+  ],
+  "weather": {
+   "en": "Hot, dry weather.",
+   "bn": "গরম, শুকনো আবহাওয়া।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Utah State University Extension",
+   "url": "https://extension.usu.edu/pests/ipm/notes_ag/veg-spider-mites",
+   "checked": "2026-12-31"
+  },
+  "art": "dots"
+ },
+ {
+  "id": "tomato-bacterial-wilt",
+  "crop": "tomato",
+  "name": {
+   "en": "Bacterial wilt",
+   "bn": "টমেটোর ঢলে পড়া রোগ"
+  },
+  "cause": {
+   "name": "Ralstonia solanacearum",
+   "kind": "bacteria"
+  },
+  "looks": [
+   {
+    "en": "The plant droops and dies fast, usually with no leaf spots",
+    "bn": "গাছ দ্রুত ঢলে পড়ে মরে যায়, সাধারণত পাতায় দাগ থাকে না"
+   },
+   {
+    "en": "A cut stem in water lets out white threads",
+    "bn": "কাটা ডাঁটা পানিতে ধরলে সাদা সুতার মতো আঠা বের হয়"
+   },
+   {
+    "en": "Dark streaks inside the lower stem",
+    "bn": "নিচের ডাঁটার ভেতরে গাঢ় দাগ"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out infected plants with their soil",
+    "bn": "মাটিসহ আক্রান্ত গাছ তুলে ফেলুন"
+   },
+   {
+    "en": "Do not let water stand",
+    "bn": "পানি জমতে দেবেন না"
+   },
+   {
+    "en": "Rotate with groundnut, mustard or maize",
+    "bn": "চিনাবাদাম, সরিষা বা ভুট্টার সঙ্গে ফসল বদল করুন"
+   },
+   {
+    "en": "Plant resistant or grafted seedlings",
+    "bn": "রোগ সহনশীল বা জোড়কলম করা চারা লাগান"
+   }
+  ],
+  "weather": {
+   "en": "28 to 32°C with high humidity.",
+   "bn": "২৮ থেকে ৩২° সে. তাপমাত্রা ও বেশি আর্দ্রতা।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/টমেটোর-রোগ-ও-প্রতিকার-b5100d-6922d94ddbfbab28ce04b0c0",
+   "checked": "2026-12-31"
+  },
+  "art": "wilt"
+ },
+ {
+  "id": "brinjal-phomopsis",
+  "crop": "brinjal",
+  "name": {
+   "en": "Phomopsis blight",
+   "bn": "বেগুনের ফোমোপসিস ব্লাইট"
+  },
+  "cause": {
+   "name": "Phomopsis vexans",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Fruit rots, with pale sunken spots",
+    "bn": "ফল পচে যায়, ফ্যাকাশে বসে যাওয়া দাগ হয়"
+   },
+   {
+    "en": "Leaves turn yellow and drop",
+    "bn": "পাতা হলুদ হয়ে ঝরে যায়"
+   },
+   {
+    "en": "Bark rots at the base, so plants snap in wind",
+    "bn": "গোড়ার ছাল পচে যায়, বাতাসে গাছ ভেঙে পড়ে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Collect and destroy rotten fruit",
+    "bn": "পচা ফল তুলে নষ্ট করুন"
+   },
+   {
+    "en": "Use healthy seed",
+    "bn": "সুস্থ বীজ ব্যবহার করুন"
+   },
+   {
+    "en": "Mix poultry litter, mustard cake or tricho-compost into the soil three weeks before planting",
+    "bn": "চারা লাগানোর তিন সপ্তাহ আগে মাটিতে আধাপচা মুরগির বিষ্ঠা, সরিষার খৈল বা ট্রাইকো-কম্পোস্ট মেশান"
+   }
+  ],
+  "weather": {
+   "en": "Warm, wet weather.",
+   "bn": "গরম ও ভেজা আবহাওয়া।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/শীতকালীন-সবজির-রোগ-ও-প্রতিকার-015e83-6922d959dbfbab28ce04b9a9",
+   "checked": "2026-12-31"
+  },
+  "art": "halo"
+ },
+ {
+  "id": "brinjal-bacterial-wilt",
+  "crop": "brinjal",
+  "name": {
+   "en": "Bacterial wilt",
+   "bn": "বেগুনের ঢলে পড়া রোগ"
+  },
+  "cause": {
+   "name": "Ralstonia solanacearum",
+   "kind": "bacteria"
+  },
+  "looks": [
+   {
+    "en": "One leaf or branch droops first",
+    "bn": "প্রথমে একটি পাতা বা ডাল ঢলে পড়ে"
+   },
+   {
+    "en": "The whole plant dies early",
+    "bn": "পুরো গাছ অকালে মরে যায়"
+   },
+   {
+    "en": "A cut stem in clear water lets out a milky thread",
+    "bn": "কাটা ডাঁটা পরিষ্কার পানিতে ধরলে দুধের মতো আঠা বের হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Stop irrigation as soon as you see it",
+    "bn": "দেখামাত্র সেচ বন্ধ করুন"
+   },
+   {
+    "en": "Pull out infected plants at once",
+    "bn": "আক্রান্ত গাছ সঙ্গে সঙ্গে তুলে ফেলুন"
+   },
+   {
+    "en": "Grow other crops here for at least 4 years",
+    "bn": "এই জমিতে অন্তত ৪ বছর অন্য ফসল করুন"
+   }
+  ],
+  "weather": {
+   "en": "30 to 35°C makes plants wilt faster.",
+   "bn": "৩০ থেকে ৩৫° সে. তাপমাত্রায় গাছ দ্রুত ঢলে পড়ে।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Agriculture Information Service, Bangladesh",
+   "url": "https://ais.gov.bd/pages/krishi-kotha/শীতকালীন-সবজির-রোগ-ও-প্রতিকার-015e83-6922d959dbfbab28ce04b9a9",
+   "checked": "2026-12-31"
+  },
+  "art": "wilt"
+ },
+ {
+  "id": "brinjal-little-leaf",
+  "crop": "brinjal",
+  "name": {
+   "en": "Little leaf",
+   "bn": "বেগুনের খুদে পাতা রোগ"
+  },
+  "cause": {
+   "name": "phytoplasma, carried by leafhoppers",
+   "kind": "phytoplasma"
+  },
+  "looks": [
+   {
+    "en": "New leaves are very small and pale",
+    "bn": "নতুন পাতা খুব ছোট ও ফ্যাকাশে"
+   },
+   {
+    "en": "Short branches make the plant look bushy",
+    "bn": "ডাল খাটো হয়ে গাছ ঝোপের মতো দেখায়"
+   },
+   {
+    "en": "Flower buds stand up instead of hanging down",
+    "bn": "ফুলের কুঁড়ি ঝুলে না থেকে খাড়া হয়ে থাকে"
+   },
+   {
+    "en": "No fruit at all, or fruit that stays hard",
+    "bn": "ফল একেবারেই ধরে না, বা ধরলে শক্ত থেকে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out and destroy infected plants",
+    "bn": "আক্রান্ত গাছ তুলে নষ্ট করুন"
+   },
+   {
+    "en": "Watch for leafhoppers",
+    "bn": "পাতাফড়িং আছে কি না খেয়াল রাখুন"
+   },
+   {
+    "en": "Yellow sticky sheets may help",
+    "bn": "হলুদ আঠালো ফাঁদ কাজে লাগতে পারে"
+   }
+  ],
+  "weather": {
+   "en": "Follows leafhoppers, not one kind of weather.",
+   "bn": "আবহাওয়ার চেয়ে পাতাফড়িংয়ের ওপর বেশি নির্ভর করে।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Biology of Brinjal, Bangladesh Biosafety Portal",
+   "url": "https://bangladeshbiosafety.org/wp-content/uploads/2017/06/Biology_of_Brinjal_In.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "small"
+ },
+ {
+  "id": "jute-stem-rot",
+  "crop": "jute",
+  "name": {
+   "en": "Stem rot",
+   "bn": "পাটের কাণ্ড পচা রোগ"
+  },
+  "cause": {
+   "name": "Macrophomina phaseolina",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Dark brown patches on the stem",
+    "bn": "কাণ্ডে গাঢ় বাদামি দাগ"
+   },
+   {
+    "en": "It can start from a leaf and move into the stem",
+    "bn": "পাতা থেকে শুরু হয়ে কাণ্ডে যেতে পারে"
+   },
+   {
+    "en": "Roots turn brown and rot, and the plant wilts from the top",
+    "bn": "শিকড় বাদামি হয়ে পচে যায়, গাছ আগা থেকে ঢলে পড়ে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Plough deep and clear old plants",
+    "bn": "গভীর চাষ দিন ও পুরোনো গাছ সরিয়ে ফেলুন"
+   },
+   {
+    "en": "Lime the soil if it is acidic",
+    "bn": "মাটি অম্লীয় হলে চুন দিন"
+   },
+   {
+    "en": "Do not let potash run short",
+    "bn": "পটাশের অভাব হতে দেবেন না"
+   }
+  ],
+  "weather": {
+   "en": "Hot soil. Sandy, acidic soil that lacks potash makes it worse.",
+   "bn": "গরম মাটি। বেলে, অম্লীয় ও পটাশের অভাব আছে এমন মাটিতে বেশি হয়।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Indian Farming 72(4), Indian Council of Agricultural Research, 2022",
+   "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/115991/48445/338417",
+   "checked": "2026-12-31"
+  },
+  "art": "stem"
+ },
+ {
+  "id": "maize-leaf-blight",
+  "crop": "maize",
+  "name": {
+   "en": "Northern leaf blight",
+   "bn": "ভুট্টার পাতা ঝলসানো রোগ"
+  },
+  "cause": {
+   "name": "Exserohilum turcicum",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Long marks shaped like a cigar, 3 to 15 cm",
+    "bn": "সিগারের মতো লম্বা দাগ, ৩ থেকে ১৫ সেমি"
+   },
+   {
+    "en": "Grey-green at first, later tan, with a clear edge",
+    "bn": "প্রথমে ধূসর-সবুজ, পরে বাদামি, কিনারা স্পষ্ট"
+   },
+   {
+    "en": "Marks run along the leaf, not across it",
+    "bn": "দাগ পাতার লম্বালম্বি বরাবর যায়, আড়াআড়ি নয়"
+   },
+   {
+    "en": "Starts on the lower leaves and climbs",
+    "bn": "নিচের পাতা থেকে শুরু হয়ে ওপরে ওঠে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Remove and destroy crop leftovers after harvest",
+    "bn": "ফসল তোলার পর গাছের অবশিষ্ট সরিয়ে নষ্ট করুন"
+   },
+   {
+    "en": "Rotate with a crop that is not maize",
+    "bn": "ভুট্টা ছাড়া অন্য ফসলের সঙ্গে ফসল বদল করুন"
+   },
+   {
+    "en": "Choose a resistant variety next season",
+    "bn": "পরের মৌসুমে রোগ সহনশীল জাত বেছে নিন"
+   }
+  ],
+  "weather": {
+   "en": "22 to 32°C with humidity above 90%, and heavy dew.",
+   "bn": "২২ থেকে ৩২° সে. তাপমাত্রা, ৯০% এর বেশি আর্দ্রতা আর ভারী শিশির।"
+  },
+  "lookalikes": [
+   {
+    "id": "maize-gray-leaf-spot",
+    "tell": {
+     "en": "Gray leaf spot marks are straight-sided rectangles, boxed in by the veins.",
+     "bn": "ধূসর দাগের দাগ সোজা কিনারার আয়তাকার, শিরার মাঝে আটকে থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Bangladesh Agro-Meteorological Information Service (BAMIS), DAE",
+   "url": "https://www.bamis.gov.bd/en/diseases/1/all/8",
+   "checked": "2026-12-31"
+  },
+  "art": "cigar"
+ },
+ {
+  "id": "maize-gray-leaf-spot",
+  "crop": "maize",
+  "name": {
+   "en": "Gray leaf spot",
+   "bn": "ভুট্টার ধূসর দাগ রোগ"
+  },
+  "cause": {
+   "name": "Cercospora zeae-maydis",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Narrow grey to pale brown marks with straight sides",
+    "bn": "সরু ধূসর বা হালকা বাদামি দাগ, কিনারা সোজা"
+   },
+   {
+    "en": "The veins box the marks in, so they look rectangular",
+    "bn": "শিরা দাগকে আটকে রাখে, তাই দেখতে আয়তাকার লাগে"
+   },
+   {
+    "en": "Early marks are small and tan with a yellow ring",
+    "bn": "শুরুতে ছোট বাদামি দাগ, চারপাশে হলুদ বলয়"
+   },
+   {
+    "en": "Lower leaves first",
+    "bn": "নিচের পাতায় আগে হয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Rotate away from maize and bury the leftovers",
+    "bn": "ভুট্টা বাদ দিয়ে ফসল বদল করুন, অবশিষ্ট মাটিতে চাপা দিন"
+   },
+   {
+    "en": "Do not plant too thick, so air can move",
+    "bn": "খুব ঘন করে লাগাবেন না, যেন বাতাস চলে"
+   },
+   {
+    "en": "Choose a resistant variety next season",
+    "bn": "পরের মৌসুমে রোগ সহনশীল জাত বেছে নিন"
+   }
+  ],
+  "weather": {
+   "en": "Humidity above 90% for 12 hours or more lets the spores start.",
+   "bn": "টানা ১২ ঘণ্টা বা তার বেশি ৯০% এর উপরে আর্দ্রতা থাকলে রোগ শুরু হয়।"
+  },
+  "lookalikes": [
+   {
+    "id": "maize-leaf-blight",
+    "tell": {
+     "en": "Leaf blight marks are cigar-shaped with pointed ends, not boxed in by veins.",
+     "bn": "পাতা ঝলসানোর দাগ সিগারের মতো, দুই মাথা চোখা, শিরায় আটকায় না।"
+    }
+   }
+  ],
+  "source": {
+   "name": "University of Nebraska-Lincoln Extension",
+   "url": "https://extensionpubs.unl.edu/publication/ec1867/2011/pdf/view/ec1867-2011.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "rect"
+ },
+ {
+  "id": "maize-common-rust",
+  "crop": "maize",
+  "name": {
+   "en": "Common rust",
+   "bn": "ভুট্টার মরিচা রোগ"
+  },
+  "cause": {
+   "name": "Puccinia sorghi",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Small cinnamon-brown powdery bumps",
+    "bn": "ছোট দারুচিনি-বাদামি গুঁড়ো গুঁড়ো ফোস্কা"
+   },
+   {
+    "en": "Bumps on both the top and the underside of the leaf",
+    "bn": "পাতার ওপরে ও নিচে দুই দিকেই ফোস্কা"
+   },
+   {
+    "en": "Rub one and brown powder comes off on your finger",
+    "bn": "একটা ঘষলে আঙুলে বাদামি গুঁড়ো লেগে যায়"
+   },
+   {
+    "en": "Late in the season they turn dark brown to black",
+    "bn": "মৌসুমের শেষে গাঢ় বাদামি বা কালো হয়ে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Choose a resistant variety next season",
+    "bn": "পরের মৌসুমে রোগ সহনশীল জাত বেছে নিন"
+   },
+   {
+    "en": "Watch the crop. Mild rust on older leaves often does little harm.",
+    "bn": "ফসল নজরে রাখুন। বয়স্ক পাতায় অল্প মরিচা সাধারণত বড় ক্ষতি করে না।"
+   }
+  ],
+  "weather": {
+   "en": "Mild to cool temperatures with high humidity.",
+   "bn": "ঠান্ডা থেকে মাঝারি তাপমাত্রা ও বেশি আর্দ্রতা।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Bayer Crop Science, general leaf diseases of corn",
+   "url": "https://www.cropscience.bayer.us/articles/bayer/general-leaf-diseases-of-corn",
+   "checked": "2026-12-31"
+  },
+  "art": "rust"
+ },
+ {
+  "id": "wheat-blast",
+  "crop": "wheat",
+  "name": {
+   "en": "Wheat blast",
+   "bn": "গমের ব্লাস্ট রোগ"
+  },
+  "cause": {
+   "name": "Magnaporthe oryzae Triticum",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Whole heads or parts of heads turn white while the stem is still green",
+    "bn": "কাণ্ড সবুজ থাকতেই শিষ পুরো বা আংশিক সাদা হয়ে যায়"
+   },
+   {
+    "en": "A dark grey mark on the stalk of the head, below the white part",
+    "bn": "সাদা অংশের নিচে শিষের বোঁটায় গাঢ় ধূসর দাগ"
+   },
+   {
+    "en": "Grains are shrivelled, or the head has none",
+    "bn": "দানা চিটা হয়ে যায়, বা শিষে দানাই থাকে না"
+   },
+   {
+    "en": "It can go through a field in days",
+    "bn": "কয়েক দিনেই পুরো জমিতে ছড়িয়ে পড়তে পারে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Sow early. After 30 November each day of delay cuts the yield.",
+    "bn": "আগাম বপন করুন। ৩০ নভেম্বরের পর প্রতিদিন দেরিতে ফলন কমে।"
+   },
+   {
+    "en": "Grow a resistant variety such as BARI Gom 33",
+    "bn": "বারি গম ৩৩-এর মতো রোগ সহনশীল জাত লাগান"
+   },
+   {
+    "en": "Tell the local agriculture office if you see whitened heads",
+    "bn": "সাদা শিষ দেখলে স্থানীয় কৃষি অফিসে জানান"
+   },
+   {
+    "en": "Do not keep seed from an affected field",
+    "bn": "আক্রান্ত জমির বীজ রাখবেন না"
+   }
+  ],
+  "weather": {
+   "en": "Warm, humid weather while the heads are out. Worst in the south-west.",
+   "bn": "শিষ বের হওয়ার সময় গরম ও স্যাঁতসেঁতে আবহাওয়া। দক্ষিণ-পশ্চিমে সবচেয়ে বেশি।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Frontiers in Plant Science, 2025, on wheat blast in Bangladesh",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2025.1568461/full",
+   "checked": "2026-12-31"
+  },
+  "art": "bleach"
+ },
+ {
+  "id": "wheat-leaf-rust",
+  "crop": "wheat",
+  "name": {
+   "en": "Leaf rust",
+   "bn": "গমের পাতার মরিচা রোগ"
+  },
+  "cause": {
+   "name": "Puccinia triticina",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Small round orange-brown powdery bumps on the leaf",
+    "bn": "পাতায় ছোট গোল কমলা-বাদামি গুঁড়ো ফোস্কা"
+   },
+   {
+    "en": "Mostly on the upper side, scattered, not in lines",
+    "bn": "বেশির ভাগ ওপরের পিঠে, ছড়ানো, সারি ধরে নয়"
+   },
+   {
+    "en": "Brown powder comes off on your finger",
+    "bn": "আঙুলে বাদামি গুঁড়ো লেগে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Grow a resistant variety",
+    "bn": "রোগ সহনশীল জাত লাগান"
+   },
+   {
+    "en": "Sow early",
+    "bn": "আগাম বপন করুন"
+   },
+   {
+    "en": "Avoid too much nitrogen",
+    "bn": "বেশি নাইট্রোজেন সার দেবেন না"
+   }
+  ],
+  "weather": {
+   "en": "It appears in Bangladesh almost every year.",
+   "bn": "বাংলাদেশে প্রায় প্রতি বছরই দেখা যায়।"
+  },
+  "lookalikes": [
+   {
+    "id": "wheat-blast",
+    "tell": {
+     "en": "Blast whitens the head. Rust stays on the leaf as powdery bumps.",
+     "bn": "ব্লাস্টে শিষ সাদা হয়। মরিচা পাতাতেই গুঁড়ো ফোস্কা হয়ে থাকে।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Bangladesh Wheat and Maize Research Institute field survey",
+   "url": "https://bgri.cornell.edu/wp-content/uploads/2020/10/poster-mustarin.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "rust"
+ },
+ {
+  "id": "chilli-anthracnose",
+  "crop": "chilli",
+  "name": {
+   "en": "Anthracnose",
+   "bn": "মরিচের অ্যানথ্রাকনোজ রোগ"
+  },
+  "cause": {
+   "name": "Colletotrichum",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Round sunken spots on ripening fruit",
+    "bn": "পাকতে থাকা ফলে গোল, বসে যাওয়া দাগ"
+   },
+   {
+    "en": "Rings of tiny black dots inside the spot",
+    "bn": "দাগের ভেতরে ছোট কালো ফোঁটার গোল গোল বলয়"
+   },
+   {
+    "en": "Pink or orange slime in the middle when it is damp",
+    "bn": "ভেজা থাকলে দাগের মাঝখানে গোলাপি বা কমলা আঠা"
+   },
+   {
+    "en": "Badly hit fruit turns straw-coloured",
+    "bn": "বেশি আক্রান্ত ফল খড়ের রং ধরে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pick and destroy spotted fruit, do not drop it in the field",
+    "bn": "দাগ পড়া ফল তুলে নষ্ট করুন, জমিতে ফেলবেন না"
+   },
+   {
+    "en": "Keep fruit off the soil and off old plant waste",
+    "bn": "ফল যেন মাটি বা পুরোনো গাছের আবর্জনা না ছোঁয়"
+   },
+   {
+    "en": "Use disease-free seed",
+    "bn": "রোগমুক্ত বীজ ব্যবহার করুন"
+   },
+   {
+    "en": "Harvest ripe fruit promptly, do not let it sit",
+    "bn": "পাকা ফল সময়মতো তুলুন, ফেলে রাখবেন না"
+   }
+  ],
+  "weather": {
+   "en": "Around 28°C with humidity near 95%, and rain after the fruit starts to ripen.",
+   "bn": "প্রায় ২৮° সে. তাপমাত্রা, ৯৫% এর কাছাকাছি আর্দ্রতা, আর ফল পাকতে শুরু করার পর বৃষ্টি।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "Tamil Nadu Agricultural University Agritech Portal",
+   "url": "https://agritech.tnau.ac.in/crop_protection/chilli_phdiseases_2.html",
+   "checked": "2026-12-31"
+  },
+  "art": "sunken"
+ },
+ {
+  "id": "chilli-leaf-curl",
+  "crop": "chilli",
+  "name": {
+   "en": "Leaf curl",
+   "bn": "মরিচের পাতা কোঁকড়ানো রোগ"
+  },
+  "cause": {
+   "name": "A virus carried by whiteflies, with thrips and mites adding to it",
+   "kind": "virus"
+  },
+  "looks": [
+   {
+    "en": "Leaves curl upward and crinkle",
+    "bn": "পাতা ওপর দিকে কুঁকড়ে যায়, কুঁচকে যায়"
+   },
+   {
+    "en": "New leaves are small and bunched at the tip",
+    "bn": "নতুন পাতা ছোট হয়ে আগায় থোকা বাঁধে"
+   },
+   {
+    "en": "The plant stays short and sets little fruit",
+    "bn": "গাছ খাটো থাকে, ফল কম ধরে"
+   }
+  ],
+  "do": [
+   {
+    "en": "Pull out badly affected plants",
+    "bn": "বেশি আক্রান্ত গাছ তুলে ফেলুন"
+   },
+   {
+    "en": "Look under the leaves for whiteflies",
+    "bn": "পাতার নিচে সাদা মাছি আছে কি না দেখুন"
+   },
+   {
+    "en": "Never transplant a curled seedling",
+    "bn": "কোঁকড়ানো চারা কখনো লাগাবেন না"
+   },
+   {
+    "en": "Keep the field clear of weeds",
+    "bn": "জমি আগাছামুক্ত রাখুন"
+   }
+  ],
+  "weather": {
+   "en": "Follows the insects, not one kind of weather. BAMIS tracks it through the Rabi season.",
+   "bn": "আবহাওয়ার চেয়ে পোকার ওপর নির্ভর করে। বামিস রবি মৌসুম জুড়ে এটি নজরে রাখে।"
+  },
+  "lookalikes": [
+   {
+    "id": "chilli-anthracnose",
+    "tell": {
+     "en": "Anthracnose is on the fruit. Leaf curl changes the shape of the leaves.",
+     "bn": "অ্যানথ্রাকনোজ হয় ফলে। পাতা কোঁকড়ানো রোগে পাতার আকার বদলে যায়।"
+    }
+   }
+  ],
+  "source": {
+   "name": "Bangladesh Agro-Meteorological Information Service (BAMIS) crop disease weather calendar",
+   "url": "https://bamis.gov.bd/res/calendars/2023/03/19/26646.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "curl"
+ },
+ {
+  "id": "mango-anthracnose",
+  "crop": "mango",
+  "name": {
+   "en": "Anthracnose",
+   "bn": "আমের অ্যানথ্রাকনোজ রোগ"
+  },
+  "cause": {
+   "name": "Colletotrichum gloeosporioides",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "Dark brown or black spots on leaves that join into large patches",
+    "bn": "পাতায় গাঢ় বাদামি বা কালো দাগ, মিশে বড় ছোপ হয়"
+   },
+   {
+    "en": "Flowers blacken and drop",
+    "bn": "মুকুল কালো হয়ে ঝরে যায়"
+   },
+   {
+    "en": "Black sunken spots on the fruit, often showing after picking",
+    "bn": "ফলে কালো বসে যাওয়া দাগ, প্রায়ই পাড়ার পরে দেখা দেয়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Cut off and burn affected twigs and leaves",
+    "bn": "আক্রান্ত ডালপালা ও পাতা কেটে পুড়িয়ে ফেলুন"
+   },
+   {
+    "en": "Clear fallen leaves and fruit from under the tree",
+    "bn": "গাছের নিচ থেকে ঝরা পাতা ও ফল সরিয়ে ফেলুন"
+   },
+   {
+    "en": "Keep the canopy open so it dries after rain",
+    "bn": "ডালপালা পাতলা রাখুন, যেন বৃষ্টির পর শুকিয়ে যায়"
+   },
+   {
+    "en": "Handle picked fruit gently; bruises let it in",
+    "bn": "পাড়া আম সাবধানে নাড়াচাড়া করুন, থেঁতলে গেলে রোগ ঢোকে"
+   }
+  ],
+  "weather": {
+   "en": "Rain and high humidity, especially at flowering.",
+   "bn": "বৃষ্টি ও বেশি আর্দ্রতা, বিশেষ করে মুকুল আসার সময়।"
+  },
+  "lookalikes": [],
+  "source": {
+   "name": "National Horticulture Board, mango diseases",
+   "url": "https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "black"
+ },
+ {
+  "id": "mango-powdery-mildew",
+  "crop": "mango",
+  "name": {
+   "en": "Powdery mildew",
+   "bn": "আমের পাউডারি মিলডিউ"
+  },
+  "cause": {
+   "name": "Oidium mangiferae",
+   "kind": "fungus"
+  },
+  "looks": [
+   {
+    "en": "White powder on flower heads, young leaves and small fruit",
+    "bn": "মুকুল, কচি পাতা ও ছোট আমে সাদা গুঁড়ো"
+   },
+   {
+    "en": "Affected flowers and small fruit drop early",
+    "bn": "আক্রান্ত মুকুল ও গুটি আগেই ঝরে যায়"
+   },
+   {
+    "en": "Young leaves twist and curl",
+    "bn": "কচি পাতা মুচড়ে কুঁকড়ে যায়"
+   }
+  ],
+  "do": [
+   {
+    "en": "Cut off and destroy affected flower heads and shoots",
+    "bn": "আক্রান্ত মুকুল ও ডগা কেটে নষ্ট করুন"
+   },
+   {
+    "en": "Watch the tree closely from the time flower heads appear",
+    "bn": "মুকুল আসার সময় থেকে গাছ ভালো করে নজরে রাখুন"
+   },
+   {
+    "en": "Ask the agriculture officer early; once the flowers drop it is too late",
+    "bn": "আগেভাগে কৃষি কর্মকর্তার পরামর্শ নিন, মুকুল ঝরে গেলে আর কিছু করার থাকে না"
+   }
+  ],
+  "weather": {
+   "en": "Rain or mist with cool nights while the tree is in flower.",
+   "bn": "মুকুল থাকা অবস্থায় বৃষ্টি বা কুয়াশা, সঙ্গে ঠান্ডা রাত।"
+  },
+  "lookalikes": [
+   {
+    "id": "mango-anthracnose",
+    "tell": {
+     "en": "Anthracnose is dark brown or black. Powdery mildew is white and dusty.",
+     "bn": "অ্যানথ্রাকনোজ গাঢ় বাদামি বা কালো। পাউডারি মিলডিউ সাদা ও গুঁড়ো গুঁড়ো।"
+    }
+   }
+  ],
+  "source": {
+   "name": "National Horticulture Board, mango diseases",
+   "url": "https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf",
+   "checked": "2026-12-31"
+  },
+  "art": "powder"
+ }
+]
