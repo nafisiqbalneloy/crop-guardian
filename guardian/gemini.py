@@ -14,6 +14,14 @@ from .guide import CROPS, HEALTHY, UNKNOWN, by_id, ids_for
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
+# The light model read a close-up of rice brown spot as blast at 90% and more,
+# describing grey eye-shaped marks the photo does not have. So the stronger
+# Flash model goes first. Free-tier quota for it is smaller, so if it is busy
+# or refuses, the light one answers rather than nobody.
+MODELS = [m for m in (os.getenv("GEMINI_MODEL", "gemini-3.6-flash"), "gemini-3.5-flash-lite") if m]
+MODELS = list(dict.fromkeys(MODELS))
+
+
 class Unavailable(Exception):
     """No key, no network, or a reply that cannot be used."""
 
@@ -30,25 +38,34 @@ def call(parts: list[dict], schema: dict, timeout: float = 25) -> dict:
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.1},
     }
-    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    for last in (False, True):
+    last: Exception = Unavailable("busy")
+    for model in MODELS:
         try:
             r = httpx.post(URL.format(model=model), json=body, headers={"x-goog-api-key": key}, timeout=timeout)
-            if r.status_code in (429, 500, 502, 503) and not last:
-                continue
             r.raise_for_status()
             return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
-            if last:
-                raise Unavailable(type(e).__name__) from e
-    raise Unavailable("busy")
+            last = e
+            print(json.dumps({"gemini_model_failed": model, "why": type(e).__name__}), flush=True)
+    raise Unavailable(type(last).__name__)
 
 
 def _describe(crop: str, order: list[str]) -> str:
+    """Each condition, and the sign that separates it from the ones it looks like.
+
+    The descriptions alone overlap: rice blast has 'a grey middle with a dark
+    edge' and old brown spot has 'a pale middle with a brown edge'. What
+    actually separates them is the shape, and that lives in the guide's
+    lookalike lines, so those go in too.
+    """
+    index = by_id()
     lines = []
     for i in order:
-        e = by_id()[i]
+        e = index[i]
         lines.append(f"- {i}: {e['name']['en']}. " + " ".join(x["en"] + "." for x in e["looks"]))
+        for other in e["lookalikes"]:
+            if other["id"] in order:
+                lines.append(f"    telling it from {other['id']}: {other['tell']['en']}")
     return "\n".join(lines)
 
 
@@ -103,8 +120,8 @@ Conditions you may name for {crop}, in no particular order:
 Work in this order:
 1. photo: "not_leaf" unless a crop leaf is clearly visible. "dark", "blurry" or "far" if you cannot see the marks on it. Otherwise "ok".
 2. crop: what you see, not what the farmer says. "other" for another plant, "unclear" if you cannot tell.
-3. seen: up to 3 short, plain descriptions of the marks you can actually see — their shape, size, colour, edges, and where on the leaf — written in {tongue}. Do not name a disease or a treatment here.
-4. condition: now compare what you described against each condition above, and pick the one id it matches. Prefer "unknown" to a guess. Never answer "healthy" because you are unsure.
+3. seen: up to 3 short, plain descriptions of the marks you can actually see, written in {tongue}. Use your own words, not the wording of the list above. Say whether the ends of the marks are pointed or rounded, how big they are, and what colour the middle and the edge are. Do not name a disease or a treatment here.
+4. condition: now compare what you described against each condition above, and where two could fit, use the "telling it from" line to choose. Pick the one id it matches. Prefer "unknown" to a guess. Never answer "healthy" because you are unsure.
 5. other_possible: up to 2 more ids that also fit what you described.
 6. confidence: from 0 to 1, how sure you are of condition."""
     allowed = [*order, HEALTHY, UNKNOWN]

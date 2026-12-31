@@ -229,3 +229,37 @@ def test_the_disease_list_is_shuffled_for_each_photo() -> None:
     assert firsts == set(guide.ids_for("rice"))  # every disease gets to come first
     for _ in range(50):
         assert sorted(gemini.shuffled("tomato")) == sorted(guide.ids_for("tomato"))
+
+
+def test_the_prompt_carries_the_sign_that_separates_lookalikes() -> None:
+    """Blast and old brown spot both have a pale middle and a dark edge; the shape decides."""
+    text = gemini._describe("rice", ["rice-blast", "rice-brown-spot"])
+    assert "telling it from rice-brown-spot" in text
+    assert "pointed ends" in text and "sesame" in text
+
+
+def test_a_busy_strong_model_falls_back_to_the_light_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+
+    tried: list[str] = []
+
+    class Reply:
+        def __init__(self, url: str) -> None:
+            self.url = url
+            self.status_code = 429 if "3.6-flash" in url else 200
+
+        def raise_for_status(self) -> None:
+            if self.status_code >= 400:
+                raise httpx.HTTPStatusError("busy", request=httpx.Request("POST", self.url), response=httpx.Response(429))
+
+        def json(self) -> dict:
+            return {"candidates": [{"content": {"parts": [{"text": '{"ok": 1}'}]}}]}
+
+    def post(url: str, **_k: object) -> Reply:
+        tried.append(url)
+        return Reply(url)
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr(httpx, "post", post)
+    assert gemini.call([], {}) == {"ok": 1}
+    assert "3.6-flash" in tried[0] and "flash-lite" in tried[1]
