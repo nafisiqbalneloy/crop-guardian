@@ -1,6 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './app'
+// The typeface ships with the app rather than coming from Google. One less
+// DNS lookup and handshake on a slow connection, and the page cannot end up
+// showing the wrong font because a third party was unreachable.
+import '@fontsource-variable/anek-bangla/wght.css'
 import './styles.css'
 
 const start = () =>

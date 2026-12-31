@@ -33,7 +33,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Anek Bangla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Anek Bangla Variable', 'Anek Bangla', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 17px;
   line-height: 1.5;
   overflow-wrap: break-word;
