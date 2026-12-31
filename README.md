@@ -115,21 +115,17 @@ the case the second opinion and the *lookalikes* section exist for.
 ## Run it
 
 ```bash
-python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 GEMINI_API_KEY=... uvicorn api.index:app --reload   # :8000
-
 cd web && npm install && npm run dev                # :5173
 ```
 
-Without `GEMINI_API_KEY` it runs on the leaf model alone. Without
-`model/leaf.onnx` it runs on Gemini alone. Neither is an error — both are shown
-on screen.
+Without the key it runs on the leaf model alone; without `model/leaf.onnx`, on
+Gemini alone. Neither is an error — both are shown on screen.
 
 ```bash
-python -m pytest tests -q                     # 57 tests
-cd web && npx tsc --noEmit && npm run build
-curl 'localhost:8000/api/health?deep=1'       # proves the model really loads
+python -m pytest tests -q                # 57 tests
+curl 'localhost:8000/api/health?deep=1'  # proves the model really loads
 ```
 
 <details>
@@ -143,69 +139,36 @@ python ml/train.py   --data set --weights b0.pth --out run   # --resume to conti
 python ml/finish.py  --data set --weights run/best.pt --out model
 ```
 
-`finish.py` is the only script that touches the test split. It fits the
+`finish.py` is the only script that touches the test split: it fits the
 temperature and the two *unknown* thresholds on validation, measures once on
 test, and writes `model/leaf.json` and `model/leaf.onnx`.
 
 </details>
 
-## How it is built
+## Built with
 
-```
-api/index.py          four endpoints
-guardian/
-  decide.py           two opinions -> one honest verdict. The whole rule set, in 60 lines.
-  vision.py           the ONNX leaf model, and when it should say nothing
-  gemini.py           the second opinion, which never sees the first one's answer
-  weather.py          Open-Meteo, and the published rule per disease
-  ask.py              BM25 over the guide, in Bangla and English
-guide/diseases.json   every fact the app shows a farmer, with its source
-web/                  React + Vite, hand-written CSS, no component library
-brand/                the mark, and the script that draws it
-tests/                57 tests, most named after a bug this project used to have
-```
+FastAPI · ONNX Runtime · Gemini · React · Vite · plain CSS
 
-No database, no accounts, no stored photos. A photo is read, answered and
-dropped. It is re-encoded in the browser before it is ever sent, which strips
-the GPS tag and camera details the phone wrote into it.
+`guardian/decide.py` is the whole thing in 60 lines: two opinions in, one
+honest verdict out. No database, no accounts, no stored photos — a photo is
+read, answered and dropped, and it is re-encoded in the browser first, which
+strips the GPS tag the phone wrote into it.
 
-**Four decisions worth knowing about**
+## Limits
 
-- **The two opinions are kept apart.** Gemini is never told what the model
-  said. If it were, it would agree, and two agreeing checks would be worth one.
-- **`unknown` is a verdict, not a gap.** The old version rendered it as
-  "healthy" — the most dangerous thing a crop app can do. There is now a test
-  named after that bug.
-- **The guide is the only source of facts on screen.** Gemini may rewrite a
-  retrieved passage and must cite which ones it used; if it cites none, the
-  farmer sees the passages themselves. It cannot answer from its own knowledge.
-- **Weather suggests, never confirms.** Each rule is named for where its
-  numbers come from — Hutton criteria, BAMIS, AIS, Nebraska-Lincoln — so an
-  extension officer can check them. Jute has no rule, because no published one
-  was found, and none was invented.
+The leaf model covers **potato, tomato and maize only**. The other six crops
+run on Gemini alone, and the screen says so every time — there is no reachable
+open dataset of Bangladeshi field photographs for rice, brinjal or jute.
+
+One photo of one leaf is not a field survey, and none of this replaces the
+upazila agriculture officer.
 
 ## Data
 
-- [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset) — field photographs, CC BY 4.0
-- [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) — lab photographs, training only
-- [Open-Meteo](https://open-meteo.com) — forecasts, no key needed
-
-Guide sources are named per entry in `guide/diseases.json`: DAE and BARI
-material, BAMIS, the Agricultural Information Service, extension publications
-from Minnesota and Nebraska-Lincoln, and India's National Horticulture Board.
-Each entry records the date its source was opened and read.
-
-## Honest limits
-
-- **The leaf model only covers potato, tomato and maize.** The other six crops
-  run on Gemini alone, and the screen says so every time. That is a data
-  problem, not a design choice: there is no reachable open dataset of
-  Bangladeshi field photographs for rice, brinjal or jute.
-- One photo of one leaf is not a field survey. Someone walking the rows sees
-  what a photo cannot.
-- Several weather rules were published for other countries' conditions. They
-  are a prompt to go and look, nothing more.
-- None of this replaces the upazila agriculture officer.
+[PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset) (CC BY 4.0) ·
+[PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) ·
+[Open-Meteo](https://open-meteo.com). Guide sources are named per entry in
+`guide/diseases.json`, each with the date it was opened and read.
 
 <div align="center">
 <br>
