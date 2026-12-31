@@ -9,7 +9,7 @@ import { pick } from './lib/words'
 import type { CropId, Lang, Verdict } from './lib/types'
 
 type Tab = 'check' | 'guide' | 'field' | 'ask'
-type View = { tab: Tab; entry?: string; result?: { verdict: Verdict; shot: string; crop: CropId } }
+type View = { tab: Tab; entry?: string; result?: { verdict: Verdict; photo: File | null; crop: CropId } }
 
 const LANG = 'cg.lang'
 
@@ -47,6 +47,9 @@ export default function App() {
   const [crop, setCrop] = useState<CropId | null>(null)
   const [view, setView] = useState<View>({ tab: 'check' })
   const [stack, setStack] = useState<View[]>([])
+  // The last answer is kept, so looking a disease up in the guide and coming
+  // back does not throw it away and make the farmer send the photo again.
+  const [answer, setAnswer] = useState<View['result']>(undefined)
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -78,7 +81,7 @@ export default function App() {
 
   const goTab = (tab: Tab) => {
     setStack([])
-    setView({ tab })
+    setView(tab === 'check' && answer ? { tab, result: answer } : { tab })
   }
 
   // Android back button closes a sub-page before leaving the app.
@@ -97,10 +100,15 @@ export default function App() {
       <Result
         lang={lang}
         crop={view.result.crop}
-        shot={view.result.shot}
+        photo={view.result.photo}
         verdict={view.result.verdict}
         onOpen={openEntry}
-        onAgain={() => goTab('check')}
+        onAgain={() => {
+          // 'another photo' means start clean, so the kept answer goes.
+          setAnswer(undefined)
+          setStack([])
+          setView({ tab: 'check' })
+        }}
       />
     )
   else if (view.tab === 'check')
@@ -109,7 +117,12 @@ export default function App() {
         lang={lang}
         crop={crop}
         setCrop={setCrop}
-        onVerdict={(verdict, shot) => crop && push({ tab: 'check', result: { verdict, shot, crop } })}
+        onVerdict={(verdict, photo) => {
+          if (!crop) return
+          const result = { verdict, photo, crop }
+          setAnswer(result)
+          push({ tab: 'check', result })
+        }}
       />
     )
   else if (view.tab === 'guide') body = <GuideList lang={lang} onOpen={openEntry} />

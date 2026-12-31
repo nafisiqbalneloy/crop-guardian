@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { byId } from '../lib/guide'
 import { cropName, num, pick } from '../lib/words'
 import type { CropId, Lang, Opinion, Verdict } from '../lib/types'
@@ -5,7 +6,7 @@ import type { CropId, Lang, Opinion, Verdict } from '../lib/types'
 interface Props {
   lang: Lang
   crop: CropId
-  shot: string
+  photo: File | null
   verdict: Verdict
   onOpen: (id: string) => void
   onAgain: () => void
@@ -42,7 +43,19 @@ function Voice({ o, lang }: { o: Opinion; lang: Lang }) {
   )
 }
 
-export default function Result({ lang, crop, shot, verdict, onOpen, onAgain }: Props) {
+export default function Result({ lang, crop, photo: file, verdict, onOpen, onAgain }: Props) {
+  // This screen makes its own URL for the photo and drops it when it closes.
+  // It used to be handed the URL the camera screen had made, which that screen
+  // revoked the moment it closed — so the picture went blank on the way here,
+  // and again every time you left this tab and came back.
+  const [shot, setShot] = useState<string | null>(null)
+  useEffect(() => {
+    if (!file) return setShot(null)
+    const url = URL.createObjectURL(file)
+    setShot(url)
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+
   const t = (k: Parameters<typeof pick>[0]) => pick(k, lang)
   const { status, answer, opinions } = verdict
   const entry = answer ? byId.get(answer) : undefined

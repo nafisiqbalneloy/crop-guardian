@@ -12,7 +12,7 @@ interface Props {
   lang: Lang
   crop: CropId | null
   setCrop: (c: CropId) => void
-  onVerdict: (v: Verdict, shot: string) => void
+  onVerdict: (v: Verdict, photo: File) => void
 }
 
 export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
@@ -51,7 +51,7 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
     stop.current = control
     try {
       const verdict = await look(file, crop, lang, control.signal)
-      onVerdict(verdict, shot ?? '')
+      onVerdict(verdict, file)
     } catch (e) {
       if (control.signal.aborted) return
       const code = e instanceof ApiError ? e.code : ''
