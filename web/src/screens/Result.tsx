@@ -73,6 +73,15 @@ export default function Result({ lang, crop, photo: file, verdict, onOpen, onAga
 
   const photo = shot ? <img className="shot" src={shot} alt="" /> : null
 
+  // When the two disagree, what the guide says separates those two diseases.
+  const named = opinions.map((o) => o.answer).filter((a) => byId.has(a))
+  const apart =
+    status === 'disagree' && named.length === 2
+      ? (byId.get(named[0]!)?.lookalikes.find((l) => l.id === named[1])?.tell[lang] ??
+         byId.get(named[1]!)?.lookalikes.find((l) => l.id === named[0])?.tell[lang] ??
+         null)
+      : null
+
   // Photo problems: say the one thing to do, nothing else.
   if (status === 'not_leaf' || status === 'retake' || status === 'wrong_crop') {
     const title = status === 'wrong_crop' ? t('wrongCrop') : status === 'not_leaf' ? t('notLeaf') : t('retake')
@@ -131,10 +140,23 @@ export default function Result({ lang, crop, photo: file, verdict, onOpen, onAga
       )}
 
       {status === 'disagree' && (
-        <div className={headBand}>
-          <h1 className="big">{t('disagree')}</h1>
-          <p style={{ marginTop: 10 }}>{t('disagreeBody')}</p>
-        </div>
+        <>
+          <div className={headBand}>
+            <h1 className="big">{t('disagree')}</h1>
+            <p style={{ marginTop: 10 }}>{t('disagreeBody')}</p>
+          </div>
+          {/* Two names and no decision is not much use standing in a field.
+              The guide already records how each pair of lookalikes differs, so
+              when it has a line for this pair, that line goes here: one thing
+              to go back and look at, which settles it. */}
+          {apart && (
+            <section className="pad telling">
+              <p className="kicker">{t('tellApart')}</p>
+              <p className="telling__text">{apart}</p>
+              <p className="sub small">{t('goLook')}</p>
+            </section>
+          )}
+        </>
       )}
 
       {status === 'unsure' && (

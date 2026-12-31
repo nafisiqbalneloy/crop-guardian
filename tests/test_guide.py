@@ -85,3 +85,18 @@ def test_by_id_round_trips_and_rejects_nonsense() -> None:
     assert index[ALL[0]["id"]] == ALL[0]
     assert len(index) == len(ALL)
     assert "no-such-disease" not in index
+
+
+def test_every_lookalike_pair_can_be_told_apart_from_one_side() -> None:
+    """The disagreement screen looks this up, so it has to be there.
+
+    When the two checks name different diseases, the app shows the line that
+    separates those two, in whichever direction the guide records it. If a
+    pair were listed as lookalikes with no tell either way, the farmer would
+    get two names and nothing to do about it.
+    """
+    tells = {(e["id"], o["id"]) for e in ALL for o in e["lookalikes"]}
+    for a, b in tells:
+        assert (a, b) in tells or (b, a) in tells, f"{a} and {b} cannot be told apart"
+        line = next(o["tell"] for o in guide.by_id()[a]["lookalikes"] if o["id"] == b)
+        assert line["en"].strip() and line["bn"].strip(), f"{a} -> {b}"

@@ -27,6 +27,8 @@ const WORDS = {
   working: ['Looking at your leaf', 'আপনার পাতা দেখা হচ্ছে'],
   // The question box has no leaf in it, so it does not borrow the line above.
   searching: ['Looking for an answer', 'উত্তর খোঁজা হচ্ছে'],
+  tellApart: ['How to tell them apart', 'কোনটা, বুঝবেন যেভাবে'],
+  goLook: ['Look at the leaf again for this one sign.', 'এই একটা জিনিস দেখতে আবার পাতাটা দেখুন।'],
   // Nor does the weather page: no leaf there either.
   fetchingWeather: ['Getting the forecast', 'আবহাওয়ার খবর আনা হচ্ছে'],
   wait: ['This takes a few seconds.', 'কয়েক সেকেন্ড সময় লাগবে।'],

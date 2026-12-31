@@ -675,6 +675,18 @@ textarea.field {
   }
 }
 
+.telling {
+  border-bottom: var(--line);
+  background: var(--paper-2);
+}
+
+.telling__text {
+  font-size: 1.22rem;
+  line-height: 1.45;
+  font-weight: 600;
+  margin: 6px 0 8px;
+}
+
 /* ---------- wider screens ----------
    This app is built for a phone in a field, and that stays the real case. But
    it is also opened on a laptop, by an extension officer at a desk or by
