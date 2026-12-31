@@ -101,6 +101,7 @@ const WORDS = {
 
   // ask
   askTitle: ['Ask about a crop disease', 'ফসলের রোগ নিয়ে প্রশ্ন করুন'],
+  askField: ['Your question', 'আপনার প্রশ্ন'],
   askHow: [
     'Answers come only from the disease guide in this app.',
     'উত্তর শুধু এই অ্যাপের রোগের তালিকা থেকেই আসে।',

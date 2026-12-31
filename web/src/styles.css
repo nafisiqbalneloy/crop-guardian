@@ -168,6 +168,14 @@ main {
   border-bottom: 0;
 }
 
+/* "We could not tell" is a verdict too, so it gets its own band. Quiet,
+   because it is not an alarm, but not blank, because blank reads as broken. */
+.band--quiet {
+  background: #dcdbd2;
+  color: var(--ink);
+  border-bottom: 0;
+}
+
 /* ---------- type ---------- */
 
 .kicker {
@@ -348,6 +356,17 @@ main {
 .band--loud .step__n {
   background: var(--ink);
   color: var(--marigold);
+}
+
+/* The steps on a guide page: marked by a rule down the side, not by flooding
+   the screen in orange. Orange is for the one thing that needs attention. */
+.todo {
+  border-left: 6px solid var(--marigold);
+  background: var(--paper);
+}
+
+.todo .kicker {
+  color: #8a5e05;
 }
 
 .marks li {
@@ -539,10 +558,23 @@ textarea.field {
   display: block;
   width: 100%;
   text-align: start;
+  position: relative;
   padding: 16px var(--pad);
   border: 0;
   border-bottom: var(--line);
   background: var(--paper);
+}
+
+.entry::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: var(--pad);
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--field);
+  border-inline-end: 2px solid var(--field);
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .entry__name {

@@ -49,7 +49,7 @@ export default function Ask({ lang, crop, setCrop, onOpen }: { lang: Lang; crop:
             </button>
           ))}
         </div>
-        <label className="kicker" htmlFor="q">{t('askTitle')}</label>
+        <label className="kicker" htmlFor="q">{t('askField')}</label>
         <textarea
           id="q"
           className="field"

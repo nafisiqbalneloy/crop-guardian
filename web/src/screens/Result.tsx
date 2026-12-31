@@ -54,7 +54,9 @@ export default function Result({ lang, crop, shot, verdict, onOpen, onAgain }: P
         ? 'band band--ink'
         : status === 'disagree' || status === 'wrong_crop'
           ? 'band band--warn'
-          : 'band'
+          : status === 'unsure'
+            ? 'band band--quiet'
+            : 'band'
 
   const photo = shot ? <img className="shot" src={shot} alt="" /> : null
 

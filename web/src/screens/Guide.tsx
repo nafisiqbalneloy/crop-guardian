@@ -64,7 +64,7 @@ export function GuideEntry({ lang, id, onOpen }: { lang: Lang; id: string; onOpe
         </ul>
       </section>
 
-      <section className="band band--loud">
+      <section className="band todo">
         <p className="kicker">{t('todo')}</p>
         <ol style={{ marginTop: 6 }}>
           {e.do.map((d, i) => (
