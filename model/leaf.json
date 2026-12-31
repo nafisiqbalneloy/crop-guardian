@@ -1,0 +1,181 @@
+{
+ "version": "2.0",
+ "arch": "efficientnet_b0",
+ "input": {
+  "short_side": 256,
+  "crop": 224,
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ]
+ },
+ "classes": [
+  {
+   "id": "potato-early-blight",
+   "crop": "potato"
+  },
+  {
+   "id": "potato-late-blight",
+   "crop": "potato"
+  },
+  {
+   "id": "potato-healthy",
+   "crop": "potato"
+  },
+  {
+   "id": "tomato-bacterial-spot",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-early-blight",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-late-blight",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-leaf-mold",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-septoria",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-spider-mites",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-target-spot",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-leaf-curl",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-mosaic",
+   "crop": "tomato"
+  },
+  {
+   "id": "tomato-healthy",
+   "crop": "tomato"
+  },
+  {
+   "id": "maize-gray-leaf-spot",
+   "crop": "maize"
+  },
+  {
+   "id": "maize-common-rust",
+   "crop": "maize"
+  },
+  {
+   "id": "maize-leaf-blight",
+   "crop": "maize"
+  },
+  {
+   "id": "maize-healthy",
+   "crop": "maize"
+  },
+  {
+   "id": "other",
+   "crop": "other"
+  }
+ ],
+ "crops": [
+  "maize",
+  "potato",
+  "tomato"
+ ],
+ "temperature": 1.0,
+ "sure_from": 0.55,
+ "min_crop_share": 0.3,
+ "chosen_on_validation": {
+  "least_right_pct": 85.0,
+  "least_answered_pct": 45.0,
+  "photos": 154,
+  "answered": 111,
+  "answered_pct": 72.1,
+  "right_when_answered_pct": 85.6,
+  "right_overall_pct": 61.7
+ },
+ "held_out_field_photos": {
+  "photos": 285,
+  "answered": 224,
+  "answered_pct": 78.6,
+  "right_when_answered_pct": 77.2,
+  "right_overall_pct": 60.7
+ },
+ "plain_top1_pct_all_classes": 70.9,
+ "per_class_top1": {
+  "potato-early-blight": {
+   "photos": 23,
+   "top1_pct": 26.1
+  },
+  "potato-late-blight": {
+   "photos": 22,
+   "top1_pct": 77.3
+  },
+  "tomato-bacterial-spot": {
+   "photos": 23,
+   "top1_pct": 17.4
+  },
+  "tomato-early-blight": {
+   "photos": 17,
+   "top1_pct": 41.2
+  },
+  "tomato-late-blight": {
+   "photos": 22,
+   "top1_pct": 72.7
+  },
+  "tomato-leaf-mold": {
+   "photos": 20,
+   "top1_pct": 55.0
+  },
+  "tomato-septoria": {
+   "photos": 31,
+   "top1_pct": 67.7
+  },
+  "tomato-spider-mites": {
+   "photos": 1,
+   "top1_pct": 100.0
+  },
+  "tomato-leaf-curl": {
+   "photos": 17,
+   "top1_pct": 94.1
+  },
+  "tomato-mosaic": {
+   "photos": 13,
+   "top1_pct": 46.2
+  },
+  "tomato-healthy": {
+   "photos": 14,
+   "top1_pct": 71.4
+  },
+  "maize-gray-leaf-spot": {
+   "photos": 15,
+   "top1_pct": 93.3
+  },
+  "maize-common-rust": {
+   "photos": 26,
+   "top1_pct": 88.5
+  },
+  "maize-leaf-blight": {
+   "photos": 41,
+   "top1_pct": 85.4
+  },
+  "other": {
+   "photos": 107,
+   "top1_pct": 85.0
+  }
+ },
+ "measured_on": "PlantDoc field photographs the model never saw; lab photographs are training only",
+ "trained_on": "PlantDoc (CC BY 4.0) field photographs, PlantVillage lab photographs, and PlantVillage leaf cut-outs pasted onto field backgrounds"
+}
