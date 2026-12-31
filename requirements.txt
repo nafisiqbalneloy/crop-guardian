@@ -1,3 +1,6 @@
-chromadb
-sentence-transformers
-requests
+fastapi==0.164.*
+httpx==0.28.*
+numpy==2.*
+onnxruntime==1.*
+pillow==13.*
+python-multipart
