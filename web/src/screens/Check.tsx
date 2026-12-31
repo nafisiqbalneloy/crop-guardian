@@ -3,6 +3,7 @@ import { ApiError, look } from '../lib/api'
 import { CROPS, PAIRED } from '../lib/guide'
 import { CROP_GLYPH } from '../lib/glyphs'
 import { cropName, pick } from '../lib/words'
+import { shrink } from '../lib/shrink'
 import type { CropId, Lang, Verdict } from '../lib/types'
 
 const MAX = 4 * 1024 * 1024
@@ -31,12 +32,15 @@ export default function Check({ lang, crop, setCrop, onVerdict }: Props) {
     return () => URL.revokeObjectURL(url)
   }, [file])
 
-  function take(f: File | undefined | null) {
+  async function take(f: File | undefined | null) {
     if (!f) return
     if (!f.type.startsWith('image/')) return setProblem(t('notPhoto'))
-    if (f.size > MAX) return setProblem(t('tooBig'))
     setProblem(null)
-    setFile(f)
+    // A camera photo is usually far bigger than the server takes, and far
+    // bigger than a field connection can carry. Shrink it here, not there.
+    const small = await shrink(f)
+    if (small.size > MAX) return setProblem(t('tooBig'))
+    setFile(small)
   }
 
   async function send() {
