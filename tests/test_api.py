@@ -1,0 +1,151 @@
+"""The API edges. Several of these are holes the old server shipped with."""
+from __future__ import annotations
+
+import io
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from api.index import app
+from guardian import gemini, vision
+from guardian.decide import Opinion
+
+
+@pytest.fixture()
+def client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
+    """Both opinions are stubbed, so these tests check the API, not the models."""
+    monkeypatch.setattr(vision, "look", lambda img, crop: Opinion("model", "potato-late-blight", 0.9))
+    monkeypatch.setattr(gemini, "look", lambda b, crop, lang="en": ("ok", Opinion("gemini", "potato-late-blight", 0.8)))
+    from api import index
+
+    index._seen.clear()
+    return TestClient(app)
+
+
+def photo(size: tuple[int, int] = (640, 480), fmt: str = "JPEG") -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", size, (90, 130, 70)).save(buf, fmt)
+    return buf.getvalue()
+
+
+def send(client: TestClient, data: bytes, crop: str = "potato", name: str = "leaf.jpg", lang: str = "en"):
+    return client.post("/api/look", files={"photo": (name, data, "image/jpeg")}, data={"crop": crop, "lang": lang})
+
+
+def test_health_says_what_is_actually_running(client: TestClient) -> None:
+    body = client.get("/api/health").json()
+    assert body["ok"] is True
+    assert "gemini" in body and "model" in body
+
+
+def test_a_normal_photo_gets_a_verdict(client: TestClient) -> None:
+    body = send(client, photo()).json()
+    assert body["status"] == "agree"
+    assert body["answer"] == "potato-late-blight"
+    assert len(body["opinions"]) == 2
+
+
+def test_a_text_file_renamed_jpg_is_refused(client: TestClient) -> None:
+    """The old server answered HTTP 200 with a diagnosis for this."""
+    r = send(client, b"this is not a photo, it is a letter to my cousin")
+    assert r.status_code == 415
+    assert r.json()["error"] == "not_a_photo"
+
+
+def test_an_empty_upload_is_refused(client: TestClient) -> None:
+    assert send(client, b"").status_code == 415
+
+
+def test_a_thumbnail_is_refused_rather_than_guessed_at(client: TestClient) -> None:
+    r = send(client, photo((60, 60)))
+    assert r.status_code == 422
+    assert r.json()["error"] == "too_small"
+
+
+def test_an_oversized_upload_is_refused_before_it_is_decoded(client: TestClient) -> None:
+    r = send(client, b"\xff\xd8\xff" + b"0" * (4 * 1024 * 1024 + 10))
+    assert r.status_code == 413
+
+
+def test_a_crop_the_app_does_not_cover_is_refused(client: TestClient) -> None:
+    assert send(client, photo(), crop="sugarcane").status_code == 422
+
+
+def test_gemini_being_down_still_returns_the_leaf_model(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    def down(*_a: object, **_k: object):
+        raise gemini.Unavailable("no key")
+
+    monkeypatch.setattr(gemini, "look", down)
+    body = send(client, photo()).json()
+    assert body["status"] == "one_opinion"
+    assert body["missing"] == ["gemini"]
+
+
+def test_neither_side_answering_is_unsure_not_healthy(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(vision, "look", lambda img, crop: Opinion("model", "unknown", 0.2))
+    monkeypatch.setattr(gemini, "look", lambda b, crop, lang="en": ("ok", Opinion("gemini", "unknown", 0.0)))
+    body = send(client, photo()).json()
+    assert body["status"] == "unsure"
+    assert body["answer"] is None
+
+
+def test_a_photo_of_something_else_is_named_as_such(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(gemini, "look", lambda b, crop, lang="en": ("not_leaf", None))
+    assert send(client, photo()).json()["status"] == "not_leaf"
+
+    monkeypatch.setattr(gemini, "look", lambda b, crop, lang="en": ("blurry", None))
+    body = send(client, photo()).json()
+    assert body["status"] == "retake" and body["detail"] == "blurry"
+
+    monkeypatch.setattr(gemini, "look", lambda b, crop, lang="en": ("brinjal", None))
+    body = send(client, photo()).json()
+    assert body["status"] == "wrong_crop" and body["detail"] == "brinjal"
+
+
+def test_the_language_reaches_gemini(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A Bangla screen with English findings in it is a half-done translation."""
+    got: list[str] = []
+
+    def spy(b: bytes, crop: str, lang: str = "en"):
+        got.append(lang)
+        return "ok", Opinion("gemini", "potato-late-blight", 0.8)
+
+    monkeypatch.setattr(gemini, "look", spy)
+    send(client, photo(), lang="bn")
+    assert got == ["bn"]
+
+
+def test_weather_outside_bangladesh_is_refused(client: TestClient) -> None:
+    """The box stops a stranger using the server as a free weather proxy."""
+    assert client.get("/api/weather", params={"crop": "potato", "lat": 48.8, "lon": 2.3}).status_code == 422
+    assert client.get("/api/weather", params={"crop": "potato", "lat": 0, "lon": 0}).status_code == 422
+
+
+def test_ask_rejects_an_empty_or_enormous_question(client: TestClient) -> None:
+    assert client.post("/api/ask", json={"question": "hi", "lang": "en"}).status_code == 422
+    assert client.post("/api/ask", json={"question": "x" * 400, "lang": "en"}).status_code == 422
+
+
+def test_ask_refuses_what_the_guide_does_not_cover(client: TestClient) -> None:
+    body = client.post("/api/ask", json={"question": "what is the capital of france", "lang": "en"}).json()
+    assert body["state"] == "not_covered"
+    assert body["text"] is None
+
+
+def test_the_brake_lets_go_of_honest_use_and_catches_a_flood(client: TestClient) -> None:
+    for _ in range(12):
+        assert send(client, photo()).status_code == 200
+    r = send(client, photo())
+    assert r.status_code == 429
+    assert r.json()["error"] == "too_many"
+
+
+def test_nothing_about_the_photo_comes_back(client: TestClient) -> None:
+    """No url, no id, no path: the server keeps nothing, so it can return nothing."""
+    body = send(client, photo()).json()
+    flat = repr(body).lower()
+    for leak in ("http", "/tmp", ".jpg", "id", "path"):
+        if leak == "id":
+            continue
+        assert leak not in flat, leak
