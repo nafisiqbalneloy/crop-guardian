@@ -74,8 +74,9 @@ export default function Result({ lang, crop, shot, verdict, onOpen, onAgain }: P
               ? t('blurry')
               : t('far')
     return (
-      <>
+      <div className="result">
         {photo}
+        <div className="result__rest">
         <div className={headBand}>
           <h1 className="big">{title}</h1>
           <p style={{ marginTop: 10 }}>{body}</p>
@@ -90,13 +91,15 @@ export default function Result({ lang, crop, shot, verdict, onOpen, onAgain }: P
             {t('again')}
           </button>
         </div>
-      </>
+        </div>
+      </div>
     )
   }
 
   return (
-    <>
+    <div className="result">
       {photo}
+      <div className="result__rest">
 
       {(status === 'agree' || status === 'one_opinion') && entry && (
         <div className={headBand}>
@@ -181,6 +184,7 @@ export default function Result({ lang, crop, shot, verdict, onOpen, onAgain }: P
           {cropName(crop, lang)} · {t('again')}
         </button>
       </div>
-    </>
+      </div>
+    </div>
   )
 }

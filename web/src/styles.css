@@ -674,3 +674,109 @@ textarea.field {
     --rule: #6d7268;
   }
 }
+
+/* ---------- wider screens ----------
+   This app is built for a phone in a field, and that stays the real case. But
+   it is also opened on a laptop, by an extension officer at a desk or by
+   anyone being shown the project, and a 560px column stranded in the middle of
+   a 1440px screen looks like a phone app that nobody finished.
+
+   So from 900px the tabs leave the bottom of the screen, where they are a
+   mobile habit, and become a sidebar; the content keeps a readable measure
+   rather than stretching; and the screens that have two things to show put
+   them side by side instead of stacked. Nothing is added or taken away: the
+   same screens, laid out for the space available. */
+
+@media (min-width: 900px) {
+  .app {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 228px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'bar  bar'
+      'tabs main';
+  }
+
+  .bar {
+    grid-area: bar;
+    min-height: 60px;
+  }
+
+  .bar__name {
+    font-size: 1.15rem;
+  }
+
+  /* The tab bar becomes a sidebar: upright, left-aligned, and it stays put
+     while the content scrolls. */
+  .tabs {
+    grid-area: tabs;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: start;
+    position: sticky;
+    top: 60px;
+    border-top: 0;
+    padding-bottom: 0;
+  }
+
+  .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 13px;
+    padding: 0 var(--pad);
+    min-height: 60px;
+    font-size: 1rem;
+    border-bottom: var(--line);
+  }
+
+  .tab svg {
+    flex: none;
+  }
+
+  /* The rule between the sidebar and the content belongs to the content, so
+     that it runs the whole height of the page rather than stopping under the
+     last tab and leaving the column looking unfinished. */
+  main {
+    grid-area: main;
+    min-width: 0;
+    border-inline-start: 2px solid var(--ink);
+  }
+
+  /* Nine crops fit on two rows instead of three. */
+  .crops {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* The photo and the verdict belong beside each other, not one under the
+     other: on a laptop the farmer's photo would otherwise push the answer
+     below the fold. */
+  /* On a phone .result is just a wrapper; here it becomes the two columns. */
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .result > .shot {
+    border-bottom: 0;
+    position: sticky;
+    top: 76px;
+  }
+
+  /* Same again: the rule hangs off the text column, not the photo, so it does
+     not stop where the photo ends. */
+  .result__rest {
+    min-width: 0;
+    border-inline-start: 2px solid var(--ink);
+  }
+
+  /* Text keeps a readable line length even when the column is wide. */
+  .prose,
+  .band .sub,
+  .note {
+    max-width: 62ch;
+  }
+}
