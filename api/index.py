@@ -63,8 +63,26 @@ def open_photo(data: bytes) -> Image.Image:
 
 
 @app.get("/api/health")
-def health() -> dict:
-    return {"ok": True, "gemini": gemini.ready(), "model": vision.card()["version"]}
+def health(deep: bool = False) -> dict:
+    """Is this server up, and is each part of it actually working?
+
+    `?deep=1` runs the leaf model once on a blank image. The model file is
+    16 MB and loads lazily, so a plain health check cannot tell you whether it
+    will load at all in the environment it was deployed to. This can.
+    """
+    out = {"ok": True, "gemini": gemini.ready(), "model": vision.card()["version"],
+           "crops": vision.card()["crops"]}
+    if deep:
+        began = time.perf_counter()
+        try:
+            vision.look(Image.new("RGB", (640, 480), (90, 130, 70)), "potato")
+            out["model_runs"] = True
+        except Exception as e:  # noqa: BLE001 - a health check reports, it does not raise
+            out["ok"] = False
+            out["model_runs"] = False
+            out["model_error"] = f"{type(e).__name__}: {e}"[:200]
+        out["model_ms"] = round(1000 * (time.perf_counter() - began))
+    return out
 
 
 # A plain def, so FastAPI runs it in a worker thread and one slow photo does not hold up everyone else.

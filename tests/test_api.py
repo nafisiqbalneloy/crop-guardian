@@ -149,3 +149,22 @@ def test_nothing_about_the_photo_comes_back(client: TestClient) -> None:
         if leak == "id":
             continue
         assert leak not in flat, leak
+
+
+def test_the_deep_health_check_actually_runs_the_model(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A plain health check cannot tell you a 16 MB lazy-loaded model will load."""
+    monkeypatch.setattr(vision, "look", lambda img, crop: Opinion("model", "potato-late-blight", 0.9))
+    body = client.get("/api/health", params={"deep": 1}).json()
+    assert body["ok"] is True and body["model_runs"] is True
+    assert isinstance(body["model_ms"], int)
+
+
+def test_a_broken_model_makes_the_deep_check_report_rather_than_crash(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*_a: object, **_k: object):
+        raise RuntimeError("onnx file missing")
+
+    monkeypatch.setattr(vision, "look", broken)
+    body = client.get("/api/health", params={"deep": 1}).json()
+    assert body["ok"] is False
+    assert body["model_runs"] is False
+    assert "onnx file missing" in body["model_error"]
